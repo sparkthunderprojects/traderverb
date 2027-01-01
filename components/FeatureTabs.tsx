@@ -22,7 +22,7 @@ export function FeatureTabs({ shots }: { shots: Shot[] }) {
         ))}
       </div>
       {shots.map((s, i) => (
-        <div key={s.id} role="tabpanel" id={`fp-${s.id}`} aria-labelledby={`ft-${s.id}`} hidden={on !== i} className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div key={s.id} role="tabpanel" id={`fp-${s.id}`} aria-labelledby={`ft-${s.id}`} hidden={on !== i} className="mt-10 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
           <div>
             <h3 className="text-2xl font-extrabold sm:text-[28px]">{s.heading}</h3>
             <p className="mt-3.5 text-[17px] leading-relaxed text-slate-600">{s.text}</p>
