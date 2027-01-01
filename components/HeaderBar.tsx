@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const NAV = [["/trades", "All trades"], ["/how-it-works", "How it works"], ["/connect", "Traderverb Connect"], ["/join", "Join as a trader"]];
 // On Traderverb Connect pages the menu only holds Connect links, as Homeverb 360 does for 360.
-const CONNECT_NAV = [["/connect#tools", "Tools"], ["/connect#costs", "Plans"], ["/connect/homeverb", "Homeverb"], ["/connect#start", "How to start"]];
+const CONNECT_NAV = [["/connect/features", "Features"], ["/connect#costs", "Plans"], ["/connect/homeverb", "Homeverb"], ["/connect#start", "How to start"]];
 
 export function HeaderBar({ loggedIn }: { loggedIn: boolean }) {
   const path = usePathname() ?? "";

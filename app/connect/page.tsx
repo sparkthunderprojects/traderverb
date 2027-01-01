@@ -91,7 +91,7 @@ export default async function Page() {
 
       <section id="tools" className="wrap scroll-mt-6 py-16 sm:py-20" aria-labelledby="tools-h">
         <h2 id="tools-h" className="text-3xl">Choose what you need</h2>
-        <p className="mt-3 max-w-2xl text-lg text-slate-600">Everything a working trade needs, in one dashboard.</p>
+        <p className="mt-3 max-w-2xl text-lg text-slate-600">Everything a working trade needs, in one dashboard. <Link href="/connect/features" className="font-semibold text-navy underline">See every feature</Link>.</p>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((c) => (
             <div key={c.title} className="card flex flex-col">

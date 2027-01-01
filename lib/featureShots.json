@@ -1,0 +1,119 @@
+[
+ {
+  "id": "job-requests",
+  "label": "Job requests",
+  "icon": "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z\"/>",
+  "heading": "Accept the jobs you want.",
+  "text": "Requests arrive with the job, the photos and the area. You see the customer’s contact details once you accept, and the fee covers unlimited leads.",
+  "points": [
+   "Requests in your trades and postcodes, plus jobs sent to you by name",
+   "Accept or decline in one click",
+   "Search appearances, profile views and jobs accepted for the last 30 days",
+   "A to-do list that reminds you what needs attention"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"fx-on\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"\">Services and tools</span></div><h3 style=\"font-size:24px\">Jobs</h3>\n<div class=\"fx-c\" style=\"font-weight:600;margin-top:10px\">Your profile is live. <u>View it</u></div>\n<div class=\"fx-stat\" style=\"margin-top:10px\"><div><b>128</b><span>Search appearances</span></div><div><b>41</b><span>Profile views</span></div><div><b>9</b><span>Jobs accepted</span></div></div>\n<p class=\"fx-ill\" style=\"margin-top:6px\">Appearances and views cover the last 30 days. Jobs accepted is your total.</p>\n<div class=\"fx-c\"><h5>To do</h5><p>&bull; Reply to your newest review<br>&bull; Your gas safety certificate expires within 31 days</p></div>\n<h4 style=\"margin:16px 0 0;font-size:17px;color:#02204f\">New requests (2)</h4>\n<div class=\"fx-c\"><h5>Replace a radiator valve <span class=\"fx-sent\">Sent to you</span></h5><p class=\"fx-m\">Plumber &middot; SW18 &middot; 12 Jan &middot; wants Sat 16 Jan</p><p>Leaking valve in the front bedroom. Happy for a visit first.</p><p style=\"margin-top:8px;font-size:12px\">Accept to see the customer&rsquo;s contact details.</p><div style=\"margin-top:8px;display:flex;gap:8px\"><span class=\"fx-b\">Accept</span><span class=\"fx-b2\">Decline</span></div></div></div></div>"
+ },
+ {
+  "id": "job-tracking",
+  "label": "Job tracking",
+  "icon": "<path d=\"M3 3v18h18\"/><path d=\"m7 15 4-4 3 3 5-6\"/>",
+  "heading": "Follow every job from first request to finished.",
+  "text": "Every accepted job has its own card. Set the stage, book a visit and keep private notes the customer never sees.",
+  "points": [
+   "Stages: New, Quoted, Booked, Completed, Lost",
+   "Customer name, email and phone after you accept",
+   "Jump to messages, a quote or the sign-off form"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"fx-on\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"\">Services and tools</span></div><h4 style=\"margin:0;font-size:17px;color:#02204f\">Your jobs (3)</h4>\n<div class=\"fx-c\"><h5>Fit a new boiler</h5><p class=\"fx-m\">Heating engineer &middot; SW19 &middot; 4 Jan</p><p style=\"font-weight:600;margin-top:8px\">J. Example &middot; <u>j.example@email.test</u> &middot; <u>07700 900123</u></p><p>Stage: <b>Quoted</b> &middot; visit Thu 7 Jan 10:00</p>\n<div style=\"margin-top:10px;display:flex;gap:8px;flex-wrap:wrap\"><span class=\"fx-b2\">Messages</span><span class=\"fx-b2\">Write a quote</span><span class=\"fx-b2\">Sign-off form</span></div>\n<p style=\"margin-top:12px;font-weight:600;font-size:13px\">Update stage, visit and notes</p>\n<span class=\"fx-lb\">Stage</span><div class=\"fx-fi\">Quoted &nbsp;&#9662;</div><span class=\"fx-lb\">Visit date and time</span><div class=\"fx-fi\">07/01/2027 10:00</div><span class=\"fx-lb\">Private notes</span><div class=\"fx-fi\" style=\"height:44px\">Access via side gate. Old flue to be removed.</div></div></div></div>"
+ },
+ {
+  "id": "profile-and-photos",
+  "label": "Profile and photos",
+  "icon": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>",
+  "heading": "A profile that shows the work, not just the name.",
+  "text": "Describe your business, choose your trades and postcodes, and show your work in named photo albums.",
+  "points": [
+   "Business name, about text, town and the areas you cover",
+   "Tick a whole trade or only the services you do",
+   "Up to 12 photos in named albums"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard/profile</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"\">Jobs</span><span class=\"fx-on\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"\">Services and tools</span></div><h3 style=\"font-size:22px\">Your profile</h3>\n<span class=\"fx-lb\">Business name</span><div class=\"fx-fi\">Example Plumbing &amp; Heating</div>\n<span class=\"fx-lb\">About your business</span><div class=\"fx-fi\" style=\"height:52px\">Family-run plumbers and heating engineers covering south-west London.</div>\n<span class=\"fx-lb\">Areas covered (e.g. SW18, SW19, CR)</span><div class=\"fx-fi\">SW18, SW19, SW20, CR</div>\n<span class=\"fx-lb\">Photos of your work (6 of 12)</span><div class=\"fx-pg4\"><div class=\"fx-ph\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#8aa0c0\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div class=\"fx-ph\"></div><div class=\"fx-ph\"></div><div class=\"fx-ph\"></div></div>\n<p class=\"fx-ill\">Up to 12 photos, four at a time.</p></div></div>"
+ },
+ {
+  "id": "reviews",
+  "label": "Reviews",
+  "icon": "<path d=\"m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z\"/>",
+  "heading": "Get reviewed. Reply in public.",
+  "text": "Customers leave a rating and a comment on your profile. You reply from your dashboard and send your review link after a job.",
+  "points": [
+   "A public reply under each review",
+   "Send your review link by WhatsApp or email",
+   "A reminder when a review has no reply"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"fx-on\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"\">Services and tools</span></div><h4 style=\"margin:0;font-size:17px;color:#02204f\">Your reviews</h4>\n<div class=\"fx-c\"><p><b>5/5</b> &middot; Customer A: Arrived on time, tidy work and a fair price.</p><div class=\"fx-fi\" style=\"margin-top:8px;height:40px\">Thank you, glad the heating is sorted.</div><div style=\"margin-top:8px\"><span class=\"fx-b2\">Save reply</span></div></div>\n<div class=\"fx-c\"><h5>Ask for a review</h5><p>Send your review link to a customer by WhatsApp or email.</p><div style=\"margin-top:8px;display:flex;gap:8px\"><span class=\"fx-b2\">Send by WhatsApp</span><span class=\"fx-b2\">Send by email</span></div></div></div></div>"
+ },
+ {
+  "id": "quotes-and-invoices",
+  "label": "Quotes and invoices",
+  "icon": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h8\"/>",
+  "heading": "Send a quote or invoice your customer can open on their phone.",
+  "text": "Write it once and share a link. Your customer opens a clean page, and you keep numbered records in one list.",
+  "points": [
+   "Itemised lines and a total, with your business and VAT details",
+   "Share a link, or print and save as PDF",
+   "Your own payment link. Customers pay you directly"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard/quotes</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"fx-on\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"\">Services and tools</span></div><h3 style=\"font-size:22px\">Quotes and invoices</h3>\n<div class=\"fx-c\"><h5>Quote Q-0007 &middot; J. Example</h5><p class=\"fx-m\">Share this link: traderverb.co.uk/q/&hellip;</p></div>\n<div class=\"fx-c\"><h5>Invoice I-0003 &middot; Customer B</h5><p class=\"fx-m\">Share this link: traderverb.co.uk/q/&hellip;</p></div>\n<div class=\"fx-paper\" style=\"margin-top:12px;padding:16px 18px\"><div class=\"fx-t\"><h4 style=\"font-size:16px\">Quote Q-0007</h4><span style=\"font-size:12px\">Example Plumbing &amp; Heating</span></div>\n<table><tr><th>Item</th><th>Amount</th></tr><tr><td>Labour, fit boiler</td><td>&pound;640.00</td></tr><tr><td>Parts and materials</td><td>&pound;215.00</td></tr></table><div class=\"fx-tot\"><span>Total</span><span>&pound;855.00</span></div><div style=\"margin-top:10px\"><span class=\"fx-b2\">Print or save as PDF</span></div></div></div></div>"
+ },
+ {
+  "id": "documents",
+  "label": "Documents",
+  "icon": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "heading": "Show customers you are insured and qualified.",
+  "text": "Upload insurance and qualifications. The Traderverb team checks them and approved ones add a tick to your profile.",
+  "points": [
+   "Only you and the Traderverb team can open your files",
+   "A reminder before a document expires",
+   "Approved qualifications listed by name"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard/documents</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"fx-on\">Documents</span><span class=\"\">Services and tools</span></div><h3 style=\"font-size:22px\">Documents</h3><p style=\"font-size:13px;margin-top:4px\">Only you and the Traderverb team can open these files. Approved ones add a tick to your profile.</p>\n<div class=\"fx-row\"><span><b>Public liability insurance</b><span class=\"fx-d\">Expires 30 Sep 2027</span></span><em class=\"fx-g\">Approved</em></div>\n<div class=\"fx-row\"><span><b>Gas Safe registration</b><span class=\"fx-d\">Qualification</span></span><em class=\"fx-g\">Approved</em></div>\n<div class=\"fx-row\"><span><b>Electrical qualification</b><span class=\"fx-d\">Expired</span></span><em class=\"fx-rd\">Expired</em></div>\n<div class=\"fx-row\"><span><b>DBS check</b><span class=\"fx-d\">Uploaded today</span></span><em class=\"fx-a\">Waiting for review</em></div>\n<span class=\"fx-lb\">File (PDF, JPG or PNG, under 3 MB)</span><div class=\"fx-fi\">Choose a file</div></div></div>"
+ },
+ {
+  "id": "services",
+  "label": "Services",
+  "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>",
+  "heading": "Let customers book a set price, on a free day.",
+  "text": "Offer fixed-price services from your profile and mark the days you are already booked. Customers see the next two weeks.",
+  "points": [
+   "Fixed price and what is included, paid to you directly",
+   "Tick busy days in seconds"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/dashboard/tools</span></div><div class=\"fx-pg\"><div class=\"fx-tabs\"><span class=\"\">Jobs</span><span class=\"\">Profile and photos</span><span class=\"\">Quotes and invoices</span><span class=\"\">Documents</span><span class=\"fx-on\">Services and tools</span></div><h3 style=\"font-size:22px\">Services and tools</h3>\n<div class=\"fx-c\"><h5>Fixed-price services</h5><p>Customers can book these from your profile. They pay you directly.</p>\n<div class=\"fx-row\"><span><b>Annual boiler service</b><span class=\"fx-d\">Includes flue check and safety report</span></span><em class=\"fx-bl\">&pound;85.00</em></div></div>\n<div class=\"fx-c\"><h5>Availability</h5><p>Tick the days you are already booked. Your profile shows the next two weeks.</p><div class=\"fx-day\"><span>Mon</span><span class=\"fx-x\">Tue</span><span class=\"fx-x\">Wed</span><span>Thu</span><span>Fri</span><span class=\"fx-x\">Sat</span><span>Sun</span></div></div>\n<div class=\"fx-c\"><h5>Quote and invoice details</h5><span class=\"fx-lb\" style=\"margin-top:4px\">Your own payment link (optional)</span><div class=\"fx-fi\">Stripe, PayPal.me, SumUp, Square or GoCardless</div></div></div></div>"
+ },
+ {
+  "id": "what-customers-see",
+  "label": "What customers see",
+  "icon": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+  "heading": "Your public profile does the selling.",
+  "text": "Ticks for checked documents, reviews, photos, fixed-price services and availability, all on one page you can share.",
+  "points": [
+   "Insurance and qualification ticks once approved",
+   "Book at a fixed price, and see the next two weeks",
+   "Works on any phone"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/traders/example-plumbing</span></div><div class=\"fx-pg\"><div style=\"display:flex;gap:14px;align-items:center\"><div style=\"width:54px;height:54px;border-radius:12px;background:#dbe4f3\"></div><div><h3 style=\"font-size:20px\">Example Plumbing &amp; Heating</h3><p class=\"fx-m\">Plumber &middot; SW18 &middot; 4.9 from 12 reviews</p></div></div>\n<div style=\"display:flex;gap:6px;margin-top:10px\"><span class=\"fx-b2\" style=\"font-size:11px\">&#10003; Insurance checked</span><span class=\"fx-b2\" style=\"font-size:11px\">&#10003; Gas Safe</span></div>\n<div class=\"fx-c\"><h5>Book at a fixed price</h5><div class=\"fx-row\"><span><b>Annual boiler service</b></span><em class=\"fx-bl\">&pound;85.00</em></div></div>\n<div class=\"fx-c\"><h5>Next two weeks</h5><div class=\"fx-day\"><span>Mon</span><span class=\"fx-x\">Tue</span><span class=\"fx-x\">Wed</span><span>Thu</span><span>Fri</span><span class=\"fx-x\">Sat</span><span>Sun</span></div></div>\n<div class=\"fx-pg4\"><div class=\"fx-ph\"></div><div class=\"fx-ph\"></div><div class=\"fx-ph\"></div><div class=\"fx-ph\"></div></div></div></div>"
+ },
+ {
+  "id": "sign-off",
+  "label": "Sign-off",
+  "icon": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>",
+  "heading": "Finish every job with a signature.",
+  "text": "Send the customer a link when the work is done. They confirm it is complete, add any comments and sign on their phone.",
+  "points": [
+   "A record that the work was completed",
+   "Comments or anything still to do",
+   "No app for the customer to install"
+  ],
+  "html": "<div class=\"fx-win\"><div class=\"fx-bar\"><i></i><i></i><i></i><span>traderverb.co.uk/s/&hellip;</span></div><div class=\"fx-pg\"><h3 style=\"font-size:22px\">Job sign-off</h3><p style=\"font-size:13px;margin-top:4px\">Fit a new boiler</p>\n<div class=\"fx-c\"><h5>Work completed</h5><p>Boiler fitted, flue sealed, system flushed and tested.</p></div>\n<span class=\"fx-lb\">Your full name</span><div class=\"fx-fi\">J. Example</div><span class=\"fx-lb\">Comments or anything still to do (optional)</span><div class=\"fx-fi\" style=\"height:40px\"></div><div style=\"margin-top:12px\"><span class=\"fx-b\">Sign off the job</span></div></div></div>"
+ }
+]
