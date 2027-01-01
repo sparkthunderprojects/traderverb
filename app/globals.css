@@ -83,3 +83,5 @@ body:has(.traders-area) header > .wrap { max-width: none; }
 .acc .btn:hover { background: #0a3370; }
 .acc .label { font-weight: 600; color: #02204f; }
 .acc a.underline, .acc .underline { color: #02204f; }
+
+@media print { body:has(.van-sign) header, body:has(.van-sign) footer, body:has(.van-sign) nav { display: none !important; } }

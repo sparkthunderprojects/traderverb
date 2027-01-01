@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Area, Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
-import { addService, removeService, saveBilling, saveBusy } from "@/lib/actions-trader";
+import { addService, removeService, saveBilling, saveBusy, saveStart } from "@/lib/actions-trader";
 import { myListing } from "@/lib/me";
 import { dayLabel, money, nextDays } from "@/lib/money";
 import { SITE_URL } from "@/lib/site";
@@ -14,12 +14,13 @@ export default async function Page() {
   const { sb, t } = await myListing("/dashboard/tools");
   const days = nextDays(28);
   const from = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
-  const [s, b, busy, views, plan] = await Promise.all([
+  const [s, b, busy, views, plan, start] = await Promise.all([
     sb.from("trader_services").select("*").eq("trader_id", t.id).order("created_at"),
     sb.from("trader_billing").select("*").eq("trader_id", t.id).maybeSingle(),
     sb.from("trader_busy").select("day").eq("trader_id", t.id).gte("day", days[0]),
     sb.from("trader_views").select("views").eq("trader_id", t.id).gte("day", from),
     sb.from("plans").select("name, monthly_jobs").eq("id", t.plan).maybeSingle(),
+    sb.from("traders").select("available_from").eq("id", t.id).maybeSingle(),
   ]);
   const services = (s.data ?? []) as Service[];
   const taken = new Set((busy.data ?? []).map((x) => x.day));
@@ -54,6 +55,13 @@ export default async function Page() {
           <Field label="Service" name="title" placeholder="e.g. Replace a kitchen tap" required minLength={5} maxLength={100} />
           <Field label="Fixed price (£)" name="price" inputMode="decimal" required />
           <Area label="What is included" name="description" maxLength={600} rows={3} />
+        </ActionForm>
+      </section>
+      <section className="card space-y-2">
+        <h2 className="text-xl">Can start from</h2>
+        <p className="text-sm">Letting agents can filter for tradespeople who can start within a week. Set the first date you can take on new work and update it as your diary changes. A date stops showing a week after it passes, so nobody sees an out-of-date one.</p>
+        <ActionForm action={saveStart} submit="Save date" keep>
+          <Field label="First day you can start" name="available_from" type="date" defaultValue={start.data?.available_from ?? ""} />
         </ActionForm>
       </section>
       <section className="card">

@@ -132,6 +132,20 @@ export async function saveBusy(_: FormState, f: FormData): Promise<FormState> {
   return { ok: "Availability saved." };
 }
 
+/** The date the trader can take on new work. Letting agents can filter on it; it stops showing a week after it passes. */
+export async function saveStart(_: FormState, f: FormData): Promise<FormState> {
+  const { sb, id } = await me();
+  const d = field(f, "available_from");
+  if (d) {
+    const days = nextDays(61);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < days[0] || d > days[60]) return { error: "Choose a date from today to two months ahead, or clear it." };
+  }
+  const { error } = await sb.from("traders").update({ available_from: d || null }).eq("id", id);
+  if (error) return FAIL;
+  revalidatePath("/dashboard/tools");
+  return { ok: d ? "Saved. Letting agents can now see you can start from that date." : "Cleared." };
+}
+
 export async function setPlan(f: FormData) {
   const { sb } = await requireAdmin();
   // Plan columns are not writable through the ordinary profile form; the database trigger allows admins only.
