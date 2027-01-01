@@ -54,7 +54,7 @@ export default async function Page() {
       <div className="bg-navy text-white">
         <div className="wrap flex h-11 items-center gap-6 overflow-x-auto whitespace-nowrap text-sm font-medium">
           <b className="border-r border-white/30 pr-6">Traderverb Connect</b>
-          <a href="#tools">Tools</a><a href="#costs">Plans</a><a href="#start">How to start</a>
+          <a href="#tools">Tools</a><a href="#costs">Plans</a><Link href="/connect/homeverb">Homeverb</Link><a href="#start">How to start</a>
           <Link href="/join" className="ml-auto rounded-full bg-brand px-4 py-1 font-bold text-navy">Join Traderverb</Link>
         </div>
       </div>
