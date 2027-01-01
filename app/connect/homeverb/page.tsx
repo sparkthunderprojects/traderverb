@@ -30,23 +30,29 @@ export default function Page() {
   return (
     <>
       <span className="connect-page hidden" />
-      <section className="overflow-hidden" style={{ backgroundColor: "#fc8c38" }}>
-        <div className="lg:grid lg:min-h-[880px] lg:grid-cols-2">
-          <div className="py-14 pl-4 pr-6 sm:pl-6 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pl-10">
-            <p className="text-sm font-semibold text-navy">Traderverb Connect and Homeverb</p>
-            <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.07] sm:text-5xl lg:text-[54px]">Be on the list letting agents contact.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#0b1d3f]">Homeverb is where letting agents run the homes they manage. Choose the Contractor profile on Traderverb and you are added to the list of tradespeople those agents can contact for repairs, maintenance and building work.</p>
+      <section className="overflow-hidden bg-gradient-to-b from-white to-mist">
+        <div className="lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1.05fr]">
+          <div className="py-12 pl-4 pr-6 sm:pl-6 sm:py-16 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pl-10">
+            <div className="flex w-fit items-center gap-3 rounded-[14px] border border-[#dbe3ef] bg-white px-4 py-3 shadow-[0_10px_30px_-18px_rgba(2,32,79,0.35)] sm:gap-[18px] sm:px-[22px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Traderverb" height={30} className="h-6 w-auto sm:h-[30px]" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy sm:h-[34px] sm:w-[34px]" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg></span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/homeverb-logo.png" alt="Homeverb" height={30} className="h-6 w-auto sm:h-[30px]" />
+            </div>
+            <h1 className="mt-8 max-w-xl text-4xl font-extrabold leading-[1.07] sm:text-5xl lg:text-[54px]">Be on the list letting agents contact.</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#33476a]">Homeverb is where letting agents run the homes they manage. Choose the Contractor profile on Traderverb and you are added to the list of tradespeople those agents can contact for repairs, maintenance and building work.</p>
             <div className="mt-5 inline-flex w-fit items-center gap-2.5 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white"><i className="inline-block h-2 w-2 rounded-full bg-brand" />The letting agents&apos; list is coming soon</div>
             <div className="mt-3.5 max-w-lg rounded-[14px] bg-navy px-5 py-4 text-white"><b className="block text-lg">No pay per lead.</b><span className="text-[15px] text-slate-200">The flat monthly fee covers unlimited leads.</span></div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/join" className="inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-[#0b2f6b]">Join Traderverb</Link>
-              <a href="#plan" className="inline-flex items-center justify-center rounded-full border-[1.5px] border-navy px-7 py-3.5 font-semibold text-navy transition hover:bg-white/30">See the plan</a>
+              <Link href="/join" className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 font-semibold text-white transition hover:bg-brand-dark">Join Traderverb</Link>
+              <a href="#plan" className="inline-flex items-center justify-center rounded-full border-[1.5px] border-navy px-7 py-3.5 font-semibold text-navy transition hover:bg-white">See the plan</a>
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="hidden items-center justify-center p-6 lg:flex"><img src="/traders-banner.webp" alt="" width={1400} height={983} className="max-h-[560px] w-full object-contain" /></div>
+          <div className="hidden items-center justify-center p-6 pl-0 lg:flex"><img src="/connect-homeverb-art.webp" alt="" width={1400} height={1081} className="max-h-[640px] w-full object-contain mix-blend-multiply" /></div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="h-56 px-4 pb-10 lg:hidden"><img src="/traders-banner.webp" alt="" width={1400} height={983} className="h-full w-full object-contain object-right" /></div>
+          <div className="px-4 pb-10 lg:hidden"><img src="/connect-homeverb-art.webp" alt="" width={1400} height={1081} className="mx-auto h-auto max-h-64 w-full object-contain mix-blend-multiply" /></div>
         </div>
       </section>
 
