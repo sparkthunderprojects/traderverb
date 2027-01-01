@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { TRADERS_HOST } from "@/lib/site";
 
-const TABS = [["/dashboard", "Jobs"], ["/dashboard/profile", "Profile and photos"], ["/dashboard/quotes", "Quotes and invoices"], ["/dashboard/documents", "Documents"], ["/dashboard/tools", "Services and tools"]];
+const TABS = [["/dashboard", "Jobs"], ["/dashboard/agent-jobs", "Agents' jobs"], ["/dashboard/profile", "Profile and photos"], ["/dashboard/quotes", "Quotes and invoices"], ["/dashboard/documents", "Documents"], ["/dashboard/tools", "Services and tools"]];
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   // On the traders address these links are the header menu, so they are not repeated here.
