@@ -70,7 +70,7 @@ export default async function Page() {
               {[["/join", "I want job requests in my area", "For the trades and postcodes you choose"], ["/join", "I want to send quotes and invoices", "Numbered, with your own business details"], ["#costs", "I want letting agents to find me", "The Contractor profile plan, coming soon"]].map(([h, t, s]) => (
                 <Link key={t} href={h} className="flex items-center gap-3 rounded-[14px] border border-navy/20 bg-white/30 px-4 py-3 hover:bg-white/45">
                   <span><b className="block text-[15px] text-navy">{t}</b><span className="text-[13px] text-[#0b1d3f]">{s}</span></span>
-                  <span className="ml-auto text-[13px] font-bold text-navy">Start &rarr;</span>
+                  <span className="ml-auto whitespace-nowrap text-[13px] font-bold text-navy">Start &rarr;</span>
                 </Link>
               ))}
             </div>
@@ -90,7 +90,7 @@ export default async function Page() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             {[["1 fee", "A flat monthly rate, plus VAT"], ["Unlimited", "Leads included in the fee"], ["£0", "Charged per lead"]].map(([b, s]) => (
-              <div key={b} className="rounded-2xl border border-white/20 bg-white/5 px-4 py-5"><b className="block text-2xl font-extrabold text-brand sm:text-3xl">{b}</b><span className="mt-1.5 block text-sm leading-snug text-slate-200">{s}</span></div>
+              <div key={b} className="rounded-2xl border border-white/20 bg-white/5 px-3 py-5 sm:px-4"><b className="block text-lg font-extrabold text-brand sm:text-2xl">{b}</b><span className="mt-1.5 block text-sm leading-snug text-slate-200">{s}</span></div>
             ))}
           </div>
         </div>
