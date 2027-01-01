@@ -9,7 +9,7 @@ const NAV = [["/trades", "All trades"], ["/how-it-works", "How it works"], ["/co
 // On Traderverb Connect pages the menu only holds Connect links, as Homeverb 360 does for 360.
 const CONNECT_NAV = [["/connect/features", "Features"], ["/connect#costs", "Plans"], ["/connect/homeverb", "Homeverb"], ["/connect#start", "How to start"]];
 // On the traders address the menu is the trader area itself.
-const DASH_NAV = [["/dashboard", "Jobs"], ["/dashboard/agent-jobs", "Agents' jobs"], ["/dashboard/profile", "Profile and photos"], ["/dashboard/quotes", "Quotes and invoices"], ["/dashboard/documents", "Documents"], ["/dashboard/tools", "Services and tools"]];
+const DASH_NAV = [["/dashboard", "Jobs"], ["/dashboard/agent-jobs", "Agents' jobs"], ["/dashboard/profile", "Profile and photos"], ["/dashboard/quotes", "Quotes and invoices"], ["/dashboard/documents", "Documents"], ["/dashboard/tools", "Services and tools"], ["/dashboard/billing", "Plan and billing"]];
 const PUBLIC_NAV = [[`${SITE_URL}/connect/features`, "Features"], [`${SITE_URL}/connect#costs`, "Plans"], [`${SITE_URL}/connect/homeverb`, "Homeverb"]];
 
 const badge = <span className="ml-1.5 inline-flex items-center rounded-[7px] border-[1.5px] border-navy px-1.5 py-px text-[11px] font-bold leading-tight text-navy sm:ml-2.5 sm:px-2 sm:text-sm">Connect</span>;
