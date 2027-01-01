@@ -31,7 +31,7 @@ export default function Page() {
     <>
       <span className="connect-page hidden" />
       <section className="overflow-hidden bg-gradient-to-b from-white to-mist">
-        <div className="lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1.05fr]">
+        <div className="lg:grid lg:min-h-[880px] lg:grid-cols-[1fr_1.05fr]">
           <div className="py-12 pl-4 pr-6 sm:pl-6 sm:py-16 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pl-10">
             <div className="flex w-fit items-center max-w-full gap-2 rounded-[14px] border border-[#dbe3ef] bg-white px-3 py-3 shadow-[0_10px_30px_-18px_rgba(2,32,79,0.35)] sm:gap-[18px] sm:px-[22px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,7 +50,7 @@ export default function Page() {
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="hidden items-center justify-center p-6 pl-0 lg:flex"><img src="/connect-homeverb-art.webp" alt="" width={1400} height={1081} className="max-h-[640px] w-full object-contain mix-blend-multiply" /></div>
+          <div className="hidden items-center justify-center p-6 pl-0 lg:flex"><img src="/connect-homeverb-art.webp" alt="" width={1400} height={1081} className="max-h-[760px] w-full object-contain mix-blend-multiply" /></div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <div className="px-4 pb-10 lg:hidden"><img src="/connect-homeverb-art.webp" alt="" width={1400} height={1081} className="mx-auto h-auto max-h-64 w-full object-contain mix-blend-multiply" /></div>
         </div>
