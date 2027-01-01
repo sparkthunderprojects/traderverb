@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
         <ActionForm action={signIn} submit="Sign in">
           <input type="hidden" name="next" value={next} />
           <Field label="Email" name="email" type="email" required autoComplete="email" placeholder="you@yourbusiness.co.uk" />
-          <label className="block"><span className="label flex items-baseline justify-between">Password <Link href="/forgot-password" className="text-sm font-normal underline">Forgot password?</Link></span><input className="input" name="password" type="password" required autoComplete="current-password" /></label>
+          <label className="block"><span className="label"><span className="flex items-baseline justify-between">Password <Link href="/forgot-password" className="text-sm font-normal underline">Forgot password?</Link></span></span><input className="input" name="password" type="password" required autoComplete="current-password" /></label>
         </ActionForm>
       </AccessShell>
     );
