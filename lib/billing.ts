@@ -33,7 +33,7 @@ export async function verifyStripe(raw: string, header: string | null) {
 }
 
 /** A call to the traderverb schema with the service role. Only the webhook uses this. */
-export async function service(method: "GET" | "PATCH" | "POST", path: string, body?: unknown, prefer?: string) {
+export async function service(method: "GET" | "PATCH" | "POST" | "DELETE", path: string, body?: unknown, prefer?: string) {
   const res = await fetch(`${env("NEXT_PUBLIC_SUPABASE_URL")}/rest/v1/${path}`, {
     method,
     headers: {

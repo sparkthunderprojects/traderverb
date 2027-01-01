@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Area, Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
+import { PushSetup } from "@/components/PushSetup";
 import { addService, removeService, saveBilling, saveBusy, saveStart } from "@/lib/actions-trader";
 import { myListing } from "@/lib/me";
 import { dayLabel, money, nextDays } from "@/lib/money";
@@ -32,6 +33,11 @@ export default async function Page() {
       <section className="card">
         <p><strong>{(views.data ?? []).reduce((n, x) => n + x.views, 0)}</strong> profile page views in the last 30 days.</p>
         <p>Plan: <strong>{plan.data?.name}</strong>{plan.data?.monthly_jobs != null && ` · ${plan.data.monthly_jobs} jobs a month`}{t.featured && " · featured listing"} · <Link href="/plans" className="underline">See plans</Link></p>
+      </section>
+      <section className="card space-y-2">
+        <h2 className="text-xl">Phone alerts and app</h2>
+        <p className="text-sm">Get a notification on your phone when a matching job, a quote request or a message arrives. Turn it on for each device you use.</p>
+        <PushSetup publicKey={process.env.VAPID_PUBLIC_KEY ?? ""} />
       </section>
       <section className="card space-y-2">
         <h2 className="text-xl">Ask for a review</h2>
