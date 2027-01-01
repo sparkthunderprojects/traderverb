@@ -16,12 +16,15 @@ h1, h2, h3 { @apply text-navy font-bold tracking-tight; }
 /* Traderverb Connect pages run full width, like Homeverb. */
 body:has(.connect-page) .wrap { max-width: none; }
 @media (min-width: 1024px) { body:has(.connect-page) .wrap { padding-inline: 2.5rem; } }
+/* The traders address: full-width header only, the forms keep their own width. */
+body:has(.traders-area) header > .wrap { max-width: none; }
+@media (min-width: 1024px) { body:has(.traders-area) header > .wrap { padding-inline: 2.5rem; } }
 
 /* Connect pages: logo left, menu centred, actions right. */
 @media (min-width: 768px) {
-  body:has(.connect-page) header > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
-  body:has(.connect-page) header > .wrap > nav { width: auto; }
-  body:has(.connect-page) header > .wrap > .hdr-actions { justify-self: end; }
+  body:has(.connect-page) header > .wrap, body:has(.traders-area) header > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
+  body:has(.connect-page) header > .wrap > nav, body:has(.traders-area) header > .wrap > nav { width: auto; }
+  body:has(.connect-page) header > .wrap > .hdr-actions, body:has(.traders-area) header > .wrap > .hdr-actions { justify-self: end; }
 }
 
 /* Traderverb Connect features: example dashboard screens */

@@ -10,6 +10,7 @@
     { "pattern": "traderverb.com", "custom_domain": true },
     { "pattern": "www.traderverb.com", "custom_domain": true },
     { "pattern": "traderverb.co.uk", "custom_domain": true },
-    { "pattern": "www.traderverb.co.uk", "custom_domain": true }
+    { "pattern": "www.traderverb.co.uk", "custom_domain": true },
+    { "pattern": "traders.traderverb.co.uk", "custom_domain": true }
   ]
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TRADERS_URL } from "@/lib/site";
 import { POPULAR, tradeBySlug } from "@/lib/trades";
 
 export function Footer() {
@@ -17,7 +18,7 @@ export function Footer() {
           <p className="mt-3 text-sm text-slate-300">Find local tradespeople, compare profiles and request quotes.</p>
         </div>
         {col("Popular trades", [...POPULAR.slice(0, 6).map((s) => [`/trades/${s}`, tradeBySlug(s)!.name]), ["/trades", "All trades"]])}
-        {col("Traders", [["/connect", "Traderverb Connect"], ["/join", "Join Traderverb"], ["/plans", "Plans"], ["/dashboard", "Trader dashboard"]])}
+        {col("Traders", [["/connect", "Traderverb Connect"], ["/join", "Join Traderverb"], ["/plans", "Plans"], [`${TRADERS_URL}/login?next=/dashboard`, "Trader log in"]])}
         {col("Company", [["/about", "About"], ["/how-it-works", "How it works"], ["/costs", "Cost guide"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]])}
       </div>
       <p className="wrap mt-8 text-xs text-slate-400">© {new Date().getFullYear()} Traderverb</p>

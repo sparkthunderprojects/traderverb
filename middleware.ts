@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { TRADERS_HOST, TRADERS_HOST_LIVE } from "@/lib/site";
 
 const PRIMARY = "traderverb.co.uk";
 const ALIASES = ["www.traderverb.co.uk", "traderverb.com", "www.traderverb.com"];
@@ -9,7 +10,22 @@ export async function middleware(req: NextRequest) {
   if (ALIASES.includes(host)) {
     return NextResponse.redirect(new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${PRIMARY}`), 301);
   }
+  const path = req.nextUrl.pathname;
+  const search = req.nextUrl.search;
+  // The main site sends the trader area to the traders address (only once that address is live).
+  if (TRADERS_HOST_LIVE && (host === PRIMARY || host === `www.${PRIMARY}`) && (path === "/dashboard" || path.startsWith("/dashboard/"))) {
+    return NextResponse.redirect(`https://${TRADERS_HOST}${path}${search}`, 307);
+  }
+  const onTraders = host === TRADERS_HOST;
+  if (onTraders) {
+    // Only the trader area lives here. Everything else, such as public profiles and the customer pages, stays on the main site.
+    const own = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/account", "/messages"];
+    const isFile = /\.[a-z0-9]+$/i.test(path.split("/").pop() ?? "");
+    if (path === "/") return NextResponse.redirect(`https://${TRADERS_HOST}/dashboard`, 307);
+    if (!isFile && !own.some((o) => path === o || path.startsWith(`${o}/`))) return NextResponse.redirect(`https://${PRIMARY}${path}${search}`, 307);
+  }
   let res = NextResponse.next({ request: req });
+  if (onTraders) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || !req.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return res;
@@ -19,6 +35,7 @@ export async function middleware(req: NextRequest) {
       setAll: (list) => {
         list.forEach((c) => req.cookies.set(c.name, c.value));
         res = NextResponse.next({ request: req });
+        if (onTraders) res.headers.set("X-Robots-Tag", "noindex, nofollow");
         list.forEach((c) => res.cookies.set(c.name, c.value, c.options));
       },
     },

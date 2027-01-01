@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { TRADERS_HOST } from "@/lib/site";
 import { Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { signIn } from "@/lib/actions";
 
 export const metadata: Metadata = { title: "Log in", robots: { index: false } };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
-  const { next = "", error } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; confirmed?: string }> }) {
+  const { next: n = "", error, confirmed } = await searchParams;
+  const next = n || ((await headers()).get("host") === TRADERS_HOST ? "/dashboard" : "");
   return (
     <div className="wrap max-w-md py-12">
       <h1 className="mb-5 text-3xl">Log in</h1>
+      {confirmed && <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-green-800">Your email is confirmed. Log in to continue.</p>}
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-red-800">That link has expired or was already used. Please try again.</p>}
       <ActionForm action={signIn} submit="Log in">
         <input type="hidden" name="next" value={next} />

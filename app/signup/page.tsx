@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { TRADERS_HOST } from "@/lib/site";
 import { Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { signUp } from "@/lib/actions";
@@ -7,7 +9,8 @@ import { signUp } from "@/lib/actions";
 export const metadata: Metadata = { title: "Create an account", robots: { index: false } };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next = "" } = await searchParams;
+  const { next: n = "" } = await searchParams;
+  const next = n || ((await headers()).get("host") === TRADERS_HOST ? "/dashboard" : "");
   return (
     <div className="wrap max-w-md py-12">
       <h1 className="mb-5 text-3xl">Create an account</h1>
