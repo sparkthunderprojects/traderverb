@@ -28,6 +28,8 @@ export default async function Page() {
   }
   const { data } = await sb.rpc("trader_agent_jobs");
   const jobs = (data ?? []) as AgentJob[];
+  const { data: pd } = jobs.length ? await sb.rpc("job_properties", { p_jobs: jobs.map((j) => j.id) }) : { data: [] };
+  const props = new Map(((pd ?? []) as { id: string; properties: number }[]).map((r) => [r.id, r.properties]));
   return (
     <>
       <h1 className="text-3xl">Jobs from letting agents</h1>
@@ -38,11 +40,12 @@ export default async function Page() {
         <article key={j.id} className="card space-y-3">
           <div>
             <h2 className="text-xl">{j.title}</h2>
-            <p className="text-sm text-slate-500">{tradeName(j.trade_slug)} · {j.outcode}{j.town ? `, ${j.town}` : ""} · {NEEDED[j.needed] ?? j.needed} · posted {fmtDate(j.created_at)} · {j.applicants} applied</p>
+            <p className="text-sm text-slate-500">{tradeName(j.trade_slug)} · {j.outcode}{j.town ? `, ${j.town}` : ""}{(props.get(j.id) ?? 1) > 1 ? ` · ${props.get(j.id)} properties` : ""} · {NEEDED[j.needed] ?? j.needed} · posted {fmtDate(j.created_at)} · {j.applicants} applied</p>
           </div>
           <p className="whitespace-pre-line">{j.description}</p>
+          {(props.get(j.id) ?? 1) > 1 && <p className="rounded-xl bg-slate-50 p-3 text-sm">This job covers {props.get(j.id)} properties. Give your price <strong>per property</strong>; the agent sees the total.</p>}
           {j.chosen_me && (
-            <p role="status" className="rounded-xl bg-green-50 p-4 font-semibold text-green-800">The agent chose you for this job.{j.address ? ` Address: ${j.address}.` : ""}</p>
+            <p role="status" className="whitespace-pre-line rounded-xl bg-green-50 p-4 font-semibold text-green-800">The agent chose you for this job.{j.address ? `${(props.get(j.id) ?? 1) > 1 ? " Addresses:\n" : " Address: "}${j.address}` : ""}</p>
           )}
           {j.status === "closed" && !j.chosen_me && <p className="text-sm font-semibold text-slate-500">This job is closed.</p>}
           {j.status === "open" && t.status === "approved" && (
@@ -52,7 +55,7 @@ export default async function Page() {
                 <ActionForm action={applyToJob} submit={j.applied ? "Update application" : "Send application"} keep>
                   <input type="hidden" name="job" value={j.id} />
                   <Area label="Your message to the agent" name="message" rows={4} maxLength={1000} required defaultValue={j.my_message ?? ""} />
-                  <Field label="Your price in pounds (optional)" name="price" inputMode="decimal" defaultValue={j.my_price_pence ? String(j.my_price_pence / 100) : ""} />
+                  <Field label={(props.get(j.id) ?? 1) > 1 ? "Your price per property in pounds (optional)" : "Your price in pounds (optional)"} name="price" inputMode="decimal" defaultValue={j.my_price_pence ? String(j.my_price_pence / 100) : ""} />
                 </ActionForm>
                 <p className="mt-3 text-sm text-slate-500">The agent sees your business name, your checks and your contact details. {j.my_price_pence ? `You offered ${money(j.my_price_pence)}. ` : ""}The exact address is shared only if you are chosen.</p>
               </div>
