@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { TradeSelect } from "@/components/Field";
+import { TradeField } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead } from "@/lib/actions";
 import { currentUser } from "@/lib/supabase";
+import { findTrade } from "@/lib/trades";
 
 export const metadata: Metadata = { title: "Post a job", description: "Describe your job once and let local tradespeople who cover your postcode get in touch.", alternates: { canonical: "/post-a-job" } };
 
@@ -16,7 +17,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       <p className="mb-6">Tell us what needs doing. Approved traders in the matching trade who cover your postcode can see it.{!user && " Log in first if you want to track or close it later."}</p>
       <div className="card">
         <ActionForm action={sendLead} submit="Post job">
-          <TradeSelect defaultValue={q.trade ?? ""} />
+          <TradeField defaultValue={findTrade(q.trade ?? "")?.name} />
           <LeadFields email={user?.email} postcode={q.postcode} consent="I agree that approved traders who match this job can see my details and contact me about it." />
         </ActionForm>
       </div>

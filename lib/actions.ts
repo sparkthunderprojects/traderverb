@@ -5,7 +5,7 @@ import type { FormState } from "@/components/Forms";
 import { sendLeadEmail } from "./email";
 import { SITE_URL } from "./site";
 import { db, requireAdmin, requireUser } from "./supabase";
-import { tradeBySlug } from "./trades";
+import { findTrade, optionBySlug } from "./trades";
 import { field, outcode, parseCoverage, safeNext, slugify } from "./util";
 
 const OFFLINE = { error: "This site is not connected to its database yet." };
@@ -16,9 +16,9 @@ export async function sendLead(_: FormState, f: FormData): Promise<FormState> {
   const sb = await db();
   if (!sb) return OFFLINE;
   const traderId = field(f, "trader_id") || null;
-  const trade = tradeBySlug(field(f, "trade"));
+  const trade = findTrade(field(f, "trade"));
   const oc = outcode(field(f, "postcode"));
-  if (!trade) return { error: "Choose a trade." };
+  if (!trade) return { error: "Pick a trade or job type from the suggestions." };
   if (!oc) return { error: "Enter a valid UK postcode." };
   if (field(f, "consent") !== "on") return { error: "Please tick the consent box." };
   const { data: auth } = await sb.auth.getUser();
@@ -83,10 +83,10 @@ export async function resetPassword(_: FormState, f: FormData): Promise<FormStat
 
 export async function saveTrader(_: FormState, f: FormData): Promise<FormState> {
   const { sb, user } = await requireUser("/dashboard");
-  const trades = f.getAll("trades").map(String).filter((s) => tradeBySlug(s));
+  const trades = f.getAll("trades").map(String).filter((s) => optionBySlug(s));
   const coverage = parseCoverage(field(f, "coverage"));
   const website = field(f, "website");
-  if (trades.length < 1 || trades.length > 5) return { error: "Choose between one and five trades." };
+  if (trades.length < 1 || trades.length > 40) return { error: "Choose between 1 and 40 trades and services." };
   if (!coverage.length) return { error: "Add at least one postcode district (SW18) or area (SW)." };
   if (website && !/^https?:\/\//i.test(website)) return { error: "Website must start with https://" };
   const row = {

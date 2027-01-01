@@ -4,7 +4,7 @@ Find local tradespeople, request quotes and post jobs. Next.js, Supabase, Cloudf
 
 ## 1. Database
 Traderverb uses the "My sparkthunder" Supabase project (shared with Homeverb) in its own `traderverb` schema,
-created by `supabase/migrations/0001_traderverb.sql`. Already applied: do not run it again.
+created by the files in `supabase/migrations`. Already applied: do not run them again.
 
 Sign in accounts are shared across the project. Still to do in Supabase:
 - Authentication > URL configuration: ADD redirect URL `https://traderverb.com/**` (leave the Site URL as it is).

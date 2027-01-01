@@ -4,7 +4,7 @@ import { Area, Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { replyToReview, saveTrader } from "@/lib/actions";
 import { requireUser } from "@/lib/supabase";
-import { TRADES, tradeName } from "@/lib/trades";
+import { TRADES, matchesJob, servicesOf, tradeName } from "@/lib/trades";
 import type { Lead, Review, Trader } from "@/lib/types";
 import { fmtDate } from "@/lib/util";
 
@@ -30,7 +30,7 @@ export default async function Page() {
     ]);
     // A trader who is also a customer or admin can read more rows than their own matches, so filter again.
     leads = ((l.data ?? []) as Lead[]).filter((x) => x.trader_id === t.id ||
-      (t.trade_slugs.includes(x.trade_slug) && t.coverage.some((c) => c === x.outcode || c === x.outcode.match(/^[A-Z]+/)?.[0])));
+      (matchesJob(t.trade_slugs, x.trade_slug) && t.coverage.some((c) => c === x.outcode || c === x.outcode.match(/^[A-Z]+/)?.[0])));
     reviews = (r.data ?? []) as Review[];
   }
   return (
@@ -71,10 +71,20 @@ export default async function Page() {
         <ActionForm keep action={saveTrader} submit={t ? "Save profile" : "Submit for review"}>
           <Field label="Business name" name="business_name" defaultValue={t?.business_name} required minLength={2} maxLength={100} />
           <fieldset>
-            <legend className="label">Trades (choose up to five)</legend>
-            <div className="grid gap-1 sm:grid-cols-2">
-              {TRADES.map((x) => <label key={x.slug} className="flex gap-2 text-sm"><input type="checkbox" name="trades" value={x.slug} defaultChecked={t?.trade_slugs.includes(x.slug)} />{x.name}</label>)}
-            </div>
+            <legend className="label">Trades and services you offer (up to 40)</legend>
+            <p className="mb-2 text-sm">Open a trade and tick the whole trade, or only the services you do.</p>
+            {TRADES.map((x) => {
+              const options = [{ slug: x.slug, name: `All ${x.name.toLowerCase()} services` }, ...servicesOf(x.slug)];
+              const chosen = options.filter((o) => t?.trade_slugs.includes(o.slug)).length;
+              return (
+                <details key={x.slug} open={chosen > 0} className="border-b border-slate-200 py-2">
+                  <summary className="cursor-pointer font-semibold">{x.name}{chosen > 0 && ` (${chosen})`}</summary>
+                  <div className="mt-2 grid gap-1 sm:grid-cols-2">
+                    {options.map((o) => <label key={o.slug} className="flex gap-2 text-sm"><input type="checkbox" name="trades" value={o.slug} defaultChecked={t?.trade_slugs.includes(o.slug)} />{o.name}</label>)}
+                  </div>
+                </details>
+              );
+            })}
           </fieldset>
           <Area label="About your business" name="description" defaultValue={t?.description} maxLength={3000} />
           <Field label="Town or city" name="town" defaultValue={t?.town} maxLength={80} />

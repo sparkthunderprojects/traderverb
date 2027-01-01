@@ -1,3 +1,5 @@
+import { MORE_TRADES, SERVICES } from "./trade-extra";
+
 export type TradeInfo = {
   slug: string; name: string; plural: string; icon: string; blurb: string;
   intro: string; jobs: string[]; checks: string; prepare: string;
@@ -5,7 +7,7 @@ export type TradeInfo = {
 const t = (slug: string, name: string, plural: string, icon: string, blurb: string, intro: string, jobs: string, checks: string, prepare: string): TradeInfo =>
   ({ slug, name, plural, icon, blurb, intro, jobs: jobs.split("|"), checks, prepare });
 
-export const TRADES: TradeInfo[] = [
+const CORE: TradeInfo[] = [
   t("plumber", "Plumber", "plumbers", "🚰", "Leaks, taps, toilets and pipework",
     "A good plumber deals with everything that carries water around your home, from a dripping tap to a full bathroom re-pipe. Small leaks are worth acting on early, because water that escapes under a floor or behind a wall can damage timber, plaster and electrics long before you see a stain. Tell the plumber where the problem is, when it started and whether you have been able to turn the water off.",
     "Fixing leaks and burst pipes|Replacing taps, toilets and cisterns|Installing showers and baths|Unblocking sinks and drains|Moving or adding pipework",
@@ -88,6 +90,38 @@ export const TRADES: TradeInfo[] = [
     "List large items, note stairs, lifts and parking at both ends and book early around the end of the month. Photograph waste so it can be quoted accurately."),
 ];
 
+const GENERIC_CHECKS = "Ask for recent examples of similar work and proof of public liability insurance, and check any registration or certificate the job requires. Agree in writing what is included, the price and how changes will be handled.";
+const GENERIC_PREPARE = "Describe the problem or project, add rough measurements and photographs, and say how soon you need it done. Mention parking, access and anything a visitor should know before arriving.";
+
+export const TRADES: TradeInfo[] = [
+  ...CORE,
+  ...MORE_TRADES.map(([slug, name, plural, icon, intro]) => ({
+    slug, name, plural, icon, intro, blurb: SERVICES[slug].split(";").slice(0, 3).join(", "),
+    jobs: [], checks: GENERIC_CHECKS, prepare: GENERIC_PREPARE,
+  })),
+].sort((a, b) => a.name.localeCompare(b.name));
+
+/** A trade, or one specific service under it. Service slugs are "<trade>--<service>". */
+export type TradeOption = { slug: string; name: string; parent?: TradeInfo };
+
+const slugPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+export const servicesOf = (slug: string): TradeOption[] => {
+  const parent = TRADES.find((x) => x.slug === slug);
+  return (SERVICES[slug]?.split(";") ?? []).map((name) => ({ slug: `${slug}--${slugPart(name)}`, name, parent }));
+};
+export const OPTIONS: TradeOption[] = TRADES.flatMap((x) => [{ slug: x.slug, name: x.name }, ...servicesOf(x.slug)]);
+
+const bySlug = new Map(OPTIONS.map((o) => [o.slug, o]));
+const byName = new Map(OPTIONS.map((o) => [o.name.toLowerCase(), o]));
+
 export const tradeBySlug = (slug: string) => TRADES.find((x) => x.slug === slug);
-export const tradeName = (slug: string) => tradeBySlug(slug)?.name ?? slug;
+export const optionBySlug = (slug: string) => bySlug.get(slug);
+/** Accepts a slug or a typed name. */
+export const findTrade = (input: string) => bySlug.get(input.trim()) ?? byName.get(input.trim().toLowerCase());
+export const tradeName = (slug: string) => bySlug.get(slug)?.name ?? slug;
+/** Profile slugs that should appear for a search: a trade includes its services, a service includes its trade. */
+export const relatedSlugs = (o: TradeOption) => (o.parent ? [o.slug, o.parent.slug] : [o.slug, ...servicesOf(o.slug).map((x) => x.slug)]);
+/** Same rule as the database policy in migration 0002. */
+export const matchesJob = (traderSlugs: string[], job: string) =>
+  traderSlugs.some((t) => t === job || job.startsWith(`${t}--`) || t.startsWith(`${job}--`));
 export const POPULAR = ["plumber", "electrician", "builder", "roofer", "painter-decorator", "gardener", "gas-engineer", "locksmith"];

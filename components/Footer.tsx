@@ -16,7 +16,7 @@ export function Footer() {
           <Image src="/logo-light.png" alt="Traderverb" width={214} height={36} unoptimized className="h-8 w-auto" />
           <p className="mt-3 text-sm text-slate-300">Find local tradespeople, compare profiles and request quotes.</p>
         </div>
-        {col("Popular trades", POPULAR.slice(0, 6).map((s) => [`/trades/${s}`, tradeBySlug(s)!.name]))}
+        {col("Popular trades", [...POPULAR.slice(0, 6).map((s) => [`/trades/${s}`, tradeBySlug(s)!.name]), ["/trades", "All trades"]])}
         {col("Traders", [["/join", "Join Traderverb"], ["/dashboard", "Trader dashboard"]])}
         {col("Company", [["/about", "About"], ["/how-it-works", "How it works"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]])}
       </div>

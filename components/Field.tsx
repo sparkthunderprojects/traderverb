@@ -1,4 +1,4 @@
-import { TRADES } from "@/lib/trades";
+import { OPTIONS } from "@/lib/trades";
 
 type P = React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string };
 export function Field({ label, ...p }: P) {
@@ -7,15 +7,18 @@ export function Field({ label, ...p }: P) {
 export function Area({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
   return (<label className="block"><span className="label">{label}</span><textarea className="input" rows={5} {...p} /></label>);
 }
-export function TradeSelect({ defaultValue = "", label = "Trade" }: { defaultValue?: string; label?: string }) {
+/** Type-ahead over every trade and service. */
+export function TradeInput({ defaultValue = "", className = "input" }: { defaultValue?: string; className?: string }) {
   return (
-    <label className="block"><span className="label">{label}</span>
-      <select className="input" name="trade" defaultValue={defaultValue} required>
-        <option value="" disabled>Choose a trade</option>
-        {TRADES.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}
-      </select>
-    </label>
+    <>
+      <input className={className} name="trade" list="trade-list" defaultValue={defaultValue} required aria-label="Trade or job"
+        placeholder="What do you need? e.g. Boiler repair" autoComplete="off" maxLength={80} />
+      <datalist id="trade-list">{OPTIONS.map((o) => <option key={o.slug} value={o.name} />)}</datalist>
+    </>
   );
+}
+export function TradeField({ defaultValue }: { defaultValue?: string }) {
+  return (<label className="block"><span className="label">Trade or job type</span><TradeInput defaultValue={defaultValue} /></label>);
 }
 /** Hidden field that people never fill in but simple bots do. */
 export function Honeypot() {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Badges, Rating } from "@/components/Cards";
-import { Area, Field, TradeSelect } from "@/components/Field";
+import { Area, Field, TradeField } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead, submitReview } from "@/lib/actions";
@@ -102,7 +102,7 @@ export default async function Page({ params }: P) {
           <h2 className="mb-3 text-xl">Request a quote</h2>
           <ActionForm action={sendLead} submit="Send request">
             <input type="hidden" name="trader_id" value={t.id} />
-            <TradeSelect defaultValue={t.trade_slugs[0]} />
+            <TradeField defaultValue={tradeName(t.trade_slugs[0])} />
             <LeadFields email={auth.user?.email} consent={`I agree that ${t.business_name} can use these details to contact me about this job.`} />
           </ActionForm>
         </div>
