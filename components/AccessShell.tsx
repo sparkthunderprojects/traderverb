@@ -14,11 +14,11 @@ export function AccessShell({ title, subtitle, side, children }: { title: string
       </Link>
       <h1 className="relative mt-9 text-4xl font-extrabold sm:text-[44px]">{title}</h1>
       <p className="relative mt-3 text-center text-[17px] text-[#0b1d3f]">{subtitle}</p>
-      <div className="acc-panel relative mt-8 grid w-full max-w-[760px] overflow-hidden rounded-3xl md:grid-cols-[1.15fr_1fr]">
+      <div className="acc-panel relative z-10 mt-8 grid w-full max-w-[760px] overflow-hidden rounded-3xl md:grid-cols-[1.15fr_1fr]">
         <div className="p-6 sm:p-8">{children}</div>
         <div className="space-y-3 border-t border-navy/15 p-6 text-[15px] text-[#0b1d3f] sm:p-8 md:border-l md:border-t-0 md:py-10">{side}</div>
       </div>
-      <p className="relative mt-auto pt-10 text-sm text-[#0b1d3f]">
+      <p className="relative z-10 mt-auto rounded-full bg-[#fc8c38] px-4 py-1.5 text-sm text-[#0b1d3f]">
         Looking for a tradesperson? <a href={SITE_URL} className="font-bold text-navy">Traderverb</a> · <a href={`${SITE_URL}/privacy`} className="hover:underline">Privacy</a> · <a href={`${SITE_URL}/terms`} className="hover:underline">Terms</a>
       </p>
     </div>
