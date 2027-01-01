@@ -9,9 +9,10 @@ import { Photos } from "@/components/Photos";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead, submitReview } from "@/lib/actions";
 import { galleryOf } from "@/lib/photos";
+import { dayLabel, money, nextDays } from "@/lib/money";
 import { db } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
-import type { Review, Trader } from "@/lib/types";
+import type { Review, Service, Trader } from "@/lib/types";
 import { fmtDate } from "@/lib/util";
 
 type P = { params: Promise<{ slug: string }> };
@@ -42,7 +43,14 @@ export default async function Page({ params }: P) {
     sb.auth.getUser(),
   ]);
   const reviews = (rev ?? []) as Review[];
-  const gallery = await galleryOf(sb, t.id);
+  const days = nextDays(14);
+  const [gallery, services, quals, busy] = await Promise.all([
+    galleryOf(sb, t.id),
+    sb.from("trader_services").select("*").eq("trader_id", t.id).order("created_at").then((r) => (r.data ?? []) as Service[]),
+    sb.rpc("trader_qualifications", { p_trader: t.id }).then((r) => (r.data ?? []) as { label: string }[]),
+    sb.from("trader_busy").select("day").eq("trader_id", t.id).gte("day", days[0]).lte("day", days[13]).then((r) => new Set((r.data ?? []).map((x) => x.day))),
+    sb.rpc("bump_view", { p_trader: t.id }),
+  ]);
   const ld = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", name: t.business_name,
     description: t.description, telephone: t.phone, areaServed: t.coverage,
@@ -61,6 +69,28 @@ export default async function Page({ params }: P) {
         </header>
         <section><h2 className="mb-2 text-xl">About</h2><p className="whitespace-pre-line">{t.description || "This business has not added a description yet."}</p></section>
         {gallery.length > 0 && <section><h2 className="mb-2 text-xl">Photos of their work</h2><Photos urls={gallery.map((g) => g.url)} alt={`Work by ${t.business_name}`} /></section>}
+        {quals.length > 0 && <section><h2 className="mb-2 text-xl">Qualifications checked</h2><ul className="list-disc pl-6">{quals.map((x) => <li key={x.label}>{x.label}</li>)}</ul></section>}
+        {services.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="text-xl">Book at a fixed price</h2>
+            {services.map((x) => (
+              <details key={x.id} className="card">
+                <summary className="cursor-pointer font-semibold">{x.title} · {money(x.price_pence)}</summary>
+                <p className="my-3 whitespace-pre-line text-sm">{x.description}</p>
+                <ActionForm action={sendLead} submit="Request booking">
+                  <input type="hidden" name="trader_id" value={t.id} />
+                  <input type="hidden" name="service_id" value={x.id} />
+                  <input type="hidden" name="trade" value={tradeName(t.trade_slugs[0])} />
+                  <Field label="Preferred date" name="preferred_date" type="date" min={days[0]} required />
+                  <LeadFields email={auth.user?.email} title={x.title} consent={`I agree that ${t.business_name} can use these details to contact me. I will pay them directly.`} />
+                </ActionForm>
+              </details>
+            ))}
+          </section>
+        )}
+        <section><h2 className="mb-2 text-xl">Next two weeks</h2>
+          <ul className="grid grid-cols-3 gap-1 text-xs sm:grid-cols-7">{days.map((d) => <li key={d} className={`rounded-lg p-2 text-center ${busy.has(d) ? "bg-slate-100 text-slate-400 line-through" : "bg-green-50 text-green-800"}`}>{dayLabel(d)}<span className="sr-only">{busy.has(d) ? " booked" : " free"}</span></li>)}</ul>
+        </section>
         <section><h2 className="mb-2 text-xl">Areas covered</h2><p>{t.coverage.join(", ")}</p></section>
         <section className="card">
           <h2 className="mb-2 text-xl">Contact</h2>
@@ -73,13 +103,13 @@ export default async function Page({ params }: P) {
           {reviews.map((r) => (
             <article key={r.id} className="card">
               <p className="font-semibold"><span className="text-brand">{"★".repeat(r.rating)}</span><span className="sr-only">{r.rating} out of 5</span> {r.author_name}</p>
-              <p className="text-xs text-slate-500">{fmtDate(r.created_at)}</p>
+              <p className="text-xs text-slate-500">{fmtDate(r.created_at)}{r.verified && " · Job arranged through Traderverb"}</p>
               <p className="mt-2 whitespace-pre-line">{r.body}</p>
               {r.trader_reply && <p className="mt-3 border-l-4 border-brand pl-3 text-sm"><strong>Reply from {t.business_name}:</strong> {r.trader_reply}</p>}
             </article>
           ))}
         </section>
-        <section className="card">
+        <section id="review" className="card">
           <h2 className="mb-3 text-xl">Write a review</h2>
           {!auth.user ? (
             <p><Link href={`/login?next=/traders/${t.slug}`} className="underline">Log in</Link> to review this business.</p>

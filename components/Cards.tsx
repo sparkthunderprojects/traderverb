@@ -32,6 +32,7 @@ export function Badges({ t }: { t: Trader }) {
 export function TraderCard({ t }: { t: Trader }) {
   return (
     <article className="card space-y-2">
+      {t.featured && <p className="text-xs font-bold uppercase tracking-wide text-brand-dark">Featured · paid placement</p>}
       <h3 className="text-lg"><Link href={`/traders/${t.slug}`} className="hover:underline">{t.business_name}</Link></h3>
       <p className="text-sm text-slate-600">{t.trade_slugs.slice(0, 4).map(tradeName).join(", ")}{t.trade_slugs.length > 4 && ` and ${t.trade_slugs.length - 4} more`}{t.town && ` · ${t.town}`}</p>
       <Rating rating={t.rating} count={t.review_count} />

@@ -20,6 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   if (sb && trade && oc) {
     const { data, error } = await sb.from("trader_listings").select("*").eq("status", "approved")
       .overlaps("trade_slugs", relatedSlugs(trade)).overlaps("coverage", [oc, areaOf(oc)])
+      .order("featured", { ascending: false })
       .order(sort === "newest" ? "created_at" : "review_count", { ascending: false }).limit(50);
     traders = (data ?? []) as Trader[];
     failed = Boolean(error);

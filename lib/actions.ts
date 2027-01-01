@@ -27,6 +27,7 @@ export async function sendLead(_: FormState, f: FormData): Promise<FormState> {
   const lead = {
     id, trader_id: traderId, customer_id: auth.user?.id ?? null, trade_slug: trade.slug, outcode: oc,
     title: field(f, "title"), details: field(f, "details"), name: field(f, "name"),
+    service_id: field(f, "service_id") || null, preferred_date: field(f, "preferred_date") || null,
     email: field(f, "email"), phone: field(f, "phone"),
   };
   const { error } = await sb.from("leads").insert(lead);
@@ -98,7 +99,7 @@ export async function saveTrader(_: FormState, f: FormData): Promise<FormState> 
     ? await sb.from("traders").update(row).eq("id", existing.id)
     : await sb.from("traders").insert({ ...row, owner_id: user.id, slug: `${slugify(row.business_name) || "trader"}-${crypto.randomUUID().slice(0, 6)}` });
   if (error) return { error: "Could not save. Check each field and try again." };
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   if (!existing) redirect("/dashboard");
   return { ok: "Profile saved." };
 }
@@ -115,7 +116,7 @@ export async function addPhotos(_: FormState, f: FormData): Promise<FormState> {
     const { error } = await sb.storage.from(GALLERY).upload(`${t.id}/${crypto.randomUUID()}.jpg`, file, { contentType: "image/jpeg" });
     if (error) failed++;
   }
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath(`/traders/${t.slug}`);
   if (failed) return { error: `${failed} photo(s) did not upload. You can show up to ${GALLERY_MAX}.` };
   return { ok: "Photos added." };
@@ -124,7 +125,7 @@ export async function addPhotos(_: FormState, f: FormData): Promise<FormState> {
 export async function removePhoto(f: FormData) {
   const { sb } = await requireUser("/dashboard");
   await sb.storage.from(GALLERY).remove([field(f, "path")]); // storage rules allow only the owner or an admin
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath("/admin");
 }
 
@@ -143,7 +144,7 @@ export async function submitReview(_: FormState, f: FormData): Promise<FormState
 export async function replyToReview(f: FormData) {
   const { sb } = await requireUser("/dashboard");
   await sb.rpc("reply_to_review", { review_id: field(f, "id"), reply: field(f, "reply").slice(0, 1000) });
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function closeLead(f: FormData) {

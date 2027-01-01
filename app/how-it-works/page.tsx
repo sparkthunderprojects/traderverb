@@ -7,7 +7,7 @@ export default function Page() {
     <div className="wrap prose-page max-w-3xl py-10">
       <h1 className="text-3xl">How Traderverb works</h1>
       <h2>For customers</h2>
-      <p>Search by trade and postcode to see approved businesses that say they cover your area. Each profile lists their trades, areas, contact details, reviews and any checks we have recorded. You can send a quote request from a profile, or post one job that every matching trader can see. Searching and posting are free for customers.</p>
+      <p>Search by trade and postcode to see approved businesses that say they cover your area. Each profile lists their trades, areas, contact details, reviews and any checks we have recorded. You can send a quote request from a profile, or post one job that matching traders can see. Up to three can accept it, and only they get your contact details. Searching and posting are free for customers.</p>
       <p>You agree the work, price and payment directly with the trader. Get more than one written quote for larger jobs, confirm insurance and any legally required registration yourself, and avoid paying large sums in advance.</p>
       <h2>For traders</h2>
       <p>Create an account and submit a business profile. Once approved, you appear in searches for your trades and postcodes, receive direct requests and see matching posted jobs. You can edit your profile at any time and reply publicly to reviews.</p>

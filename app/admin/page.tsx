@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Photos } from "@/components/Photos";
 import { moderateReview, moderateTrader, removePhoto } from "@/lib/actions";
 import { galleryOf } from "@/lib/photos";
+import { reviewDoc, savePlan, setPlan } from "@/lib/actions-trader";
 import { requireAdmin } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
-import type { Review, Trader } from "@/lib/types";
+import type { Doc, Plan, Review, Trader } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 
@@ -18,6 +19,15 @@ export default async function Page() {
   const extra = await Promise.all(list.map(async (t) => ({
     email: (await sb.rpc("trader_email", { p_trader: t.id })).data as string | null,
     gallery: await galleryOf(sb, t.id),
+  })));
+  const [{ data: planRows }, { data: docRows }] = await Promise.all([
+    sb.from("plans").select("*").order("sort"),
+    sb.from("trader_documents").select("*").eq("status", "pending").order("created_at").limit(100),
+  ]);
+  const plans = (planRows ?? []) as Plan[];
+  const docs = await Promise.all(((docRows ?? []) as Doc[]).map(async (d) => ({
+    ...d, url: (await sb.storage.from("traderverb-docs").createSignedUrl(d.path, 3600)).data?.signedUrl,
+    trader: list.find((t) => t.id === d.trader_id)?.business_name,
   })));
   return (
     <div className="wrap max-w-3xl space-y-8 py-10">
@@ -33,6 +43,34 @@ export default async function Page() {
               <button name="status" value="published" className="btn">Publish</button>
               <button name="status" value="rejected" className="btn-alt">Reject</button>
             </div>
+          </form>
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-xl">Documents waiting ({docs.length})</h2>
+        {docs.map((d) => (
+          <form key={d.id} action={reviewDoc} className="card space-y-2 text-sm">
+            <p className="font-semibold">{d.trader}: {d.label} ({d.kind}){d.expires_on && `, expires ${d.expires_on}`}</p>
+            {d.url && <a href={d.url} target="_blank" rel="noopener" className="underline">Open file</a>}
+            <input type="hidden" name="id" value={d.id} />
+            <div className="flex gap-2">
+              <button name="status" value="approved" className="btn">Approve</button>
+              <button name="status" value="rejected" className="btn-alt">Reject</button>
+            </div>
+          </form>
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-xl">Plans</h2>
+        <p className="text-sm">Leave price empty for &quot;to be announced&quot; and jobs empty for unlimited.</p>
+        {plans.map((x) => (
+          <form key={x.id} action={savePlan} className="card flex flex-wrap items-end gap-3 text-sm">
+            <input type="hidden" name="id" value={x.id} />
+            <p className="w-16 font-semibold">{x.name}</p>
+            <label>£ a month<input name="price" inputMode="decimal" className="input !w-28" defaultValue={x.price_pence == null ? "" : (x.price_pence / 100).toFixed(2)} /></label>
+            <label>Jobs a month<input name="jobs" inputMode="numeric" className="input !w-28" defaultValue={x.monthly_jobs ?? ""} /></label>
+            <label className="w-full">Description<input name="blurb" className="input" defaultValue={x.blurb} maxLength={300} /></label>
+            <button className="btn">Save</button>
           </form>
         ))}
       </section>
@@ -56,6 +94,12 @@ export default async function Page() {
               </select>
               <button className="btn">Save</button>
             </div>
+          </form>
+          <form key={`${t.plan}-${t.featured_until}`} action={setPlan} className="card flex flex-wrap items-end gap-3 text-sm">
+            <input type="hidden" name="id" value={t.id} />
+            <label>Plan<select name="plan" className="input" defaultValue={t.plan}>{plans.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+            <label>Featured until<input type="date" name="featured_until" className="input" defaultValue={t.featured_until ?? ""} /></label>
+            <button className="btn-alt">Save plan</button>
           </form>
           {extra[i].gallery.map((g) => (
             <form key={g.path} action={removePhoto} className="inline-block w-28 align-top mr-2">

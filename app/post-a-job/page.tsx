@@ -14,11 +14,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   return (
     <div className="wrap max-w-2xl py-10">
       <h1 className="mb-2 text-3xl">Post a job</h1>
-      <p className="mb-6">Tell us what needs doing. Approved traders in the matching trade who cover your postcode can see it.{!user && " Log in first if you want to track or close it later."}</p>
+      <p className="mb-6">Tell us what needs doing. Approved traders in the matching trade who cover your postcode can see the job. Up to 3 can accept it, and only they see your contact details.{!user && " Log in first if you want to track or close it later."}</p>
       <div className="card">
         <ActionForm action={sendLead} submit="Post job">
           <TradeField defaultValue={findTrade(q.trade ?? "")?.name} />
-          <LeadFields email={user?.email} postcode={q.postcode} consent="I agree that approved traders who match this job can see my details and contact me about it." />
+          <LeadFields email={user?.email} postcode={q.postcode} consent="I agree that matching traders can see this job, and that up to 3 who accept it can see my contact details and contact me." />
         </ActionForm>
       </div>
     </div>
