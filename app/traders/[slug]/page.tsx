@@ -5,8 +5,10 @@ import { cache } from "react";
 import { Badges, Rating } from "@/components/Cards";
 import { Area, Field, TradeField } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
+import { Photos } from "@/components/Photos";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead, submitReview } from "@/lib/actions";
+import { galleryOf } from "@/lib/photos";
 import { db } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
 import type { Review, Trader } from "@/lib/types";
@@ -40,6 +42,7 @@ export default async function Page({ params }: P) {
     sb.auth.getUser(),
   ]);
   const reviews = (rev ?? []) as Review[];
+  const gallery = await galleryOf(sb, t.id);
   const ld = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", name: t.business_name,
     description: t.description, telephone: t.phone, areaServed: t.coverage,
@@ -57,6 +60,7 @@ export default async function Page({ params }: P) {
           <Badges t={t} />
         </header>
         <section><h2 className="mb-2 text-xl">About</h2><p className="whitespace-pre-line">{t.description || "This business has not added a description yet."}</p></section>
+        {gallery.length > 0 && <section><h2 className="mb-2 text-xl">Photos of their work</h2><Photos urls={gallery.map((g) => g.url)} alt={`Work by ${t.business_name}`} /></section>}
         <section><h2 className="mb-2 text-xl">Areas covered</h2><p>{t.coverage.join(", ")}</p></section>
         <section className="card">
           <h2 className="mb-2 text-xl">Contact</h2>

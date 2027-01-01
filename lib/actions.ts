@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { FormState } from "@/components/Forms";
-import { sendLeadEmail } from "./email";
+import { GALLERY, GALLERY_MAX, JOBS, JOB_MAX, photoFiles } from "./photos";
 import { SITE_URL } from "./site";
 import { db, requireAdmin, requireUser } from "./supabase";
 import { findTrade, optionBySlug } from "./trades";
@@ -22,19 +22,19 @@ export async function sendLead(_: FormState, f: FormData): Promise<FormState> {
   if (!oc) return { error: "Enter a valid UK postcode." };
   if (field(f, "consent") !== "on") return { error: "Please tick the consent box." };
   const { data: auth } = await sb.auth.getUser();
+  // The id is made here because signed-out customers cannot read their job back.
+  const id = crypto.randomUUID();
   const lead = {
-    trader_id: traderId, customer_id: auth.user?.id ?? null, trade_slug: trade.slug, outcode: oc,
+    id, trader_id: traderId, customer_id: auth.user?.id ?? null, trade_slug: trade.slug, outcode: oc,
     title: field(f, "title"), details: field(f, "details"), name: field(f, "name"),
     email: field(f, "email"), phone: field(f, "phone"),
   };
   const { error } = await sb.from("leads").insert(lead);
   if (error) return { error: "That could not be sent. Check each field and try again." };
-  if (traderId) {
-    const { data } = await sb.from("traders").select("email").eq("id", traderId).maybeSingle();
-    if (data?.email) await sendLeadEmail(data.email, lead.title);
-    return done;
-  }
-  return { ok: "Your job is posted. Matching traders can now see it and contact you." };
+  const uploads = await Promise.all(photoFiles(f, JOB_MAX).map((file, i) =>
+    sb.storage.from(JOBS).upload(`${id}/${i + 1}.jpg`, file, { contentType: "image/jpeg" })));
+  const note = uploads.some((u) => u.error) ? " Some photos did not upload." : "";
+  return { ok: (traderId ? done.ok : "Your job is posted. Matching traders can now see it and contact you.") + note };
 }
 
 export async function signUp(_: FormState, f: FormData): Promise<FormState> {
@@ -91,7 +91,7 @@ export async function saveTrader(_: FormState, f: FormData): Promise<FormState> 
   if (website && !/^https?:\/\//i.test(website)) return { error: "Website must start with https://" };
   const row = {
     business_name: field(f, "business_name"), trade_slugs: trades, description: field(f, "description"),
-    phone: field(f, "phone"), email: field(f, "email"), website: website || null, town: field(f, "town"), coverage,
+    phone: field(f, "phone"), email: field(f, "email"), website: website || null, town: field(f, "town"), coverage, alerts: f.has("alerts"),
   };
   const { data: existing } = await sb.from("traders").select("id").eq("owner_id", user.id).maybeSingle();
   const { error } = existing
@@ -101,6 +101,31 @@ export async function saveTrader(_: FormState, f: FormData): Promise<FormState> 
   revalidatePath("/dashboard");
   if (!existing) redirect("/dashboard");
   return { ok: "Profile saved." };
+}
+
+export async function addPhotos(_: FormState, f: FormData): Promise<FormState> {
+  const { sb, user } = await requireUser("/dashboard");
+  const { data: t } = await sb.from("traders").select("id, slug").eq("owner_id", user.id).maybeSingle();
+  if (!t) return { error: "Create your profile first." };
+  const files = photoFiles(f, GALLERY_MAX);
+  if (!files.length) return { error: "Choose at least one photo." };
+  let failed = 0;
+  // One at a time, so the limit on the number of photos holds.
+  for (const file of files) {
+    const { error } = await sb.storage.from(GALLERY).upload(`${t.id}/${crypto.randomUUID()}.jpg`, file, { contentType: "image/jpeg" });
+    if (error) failed++;
+  }
+  revalidatePath("/dashboard");
+  revalidatePath(`/traders/${t.slug}`);
+  if (failed) return { error: `${failed} photo(s) did not upload. You can show up to ${GALLERY_MAX}.` };
+  return { ok: "Photos added." };
+}
+
+export async function removePhoto(f: FormData) {
+  const { sb } = await requireUser("/dashboard");
+  await sb.storage.from(GALLERY).remove([field(f, "path")]); // storage rules allow only the owner or an admin
+  revalidatePath("/dashboard");
+  revalidatePath("/admin");
 }
 
 export async function submitReview(_: FormState, f: FormData): Promise<FormState> {

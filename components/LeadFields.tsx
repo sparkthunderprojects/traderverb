@@ -1,3 +1,5 @@
+import { JOB_MAX } from "@/lib/photos";
+import { PhotoInput } from "./PhotoInput";
 import { Area, Field, Honeypot } from "./Field";
 
 export function LeadFields({ email = "", postcode = "", consent }: { email?: string; postcode?: string; consent: string }) {
@@ -6,6 +8,7 @@ export function LeadFields({ email = "", postcode = "", consent }: { email?: str
       <Honeypot />
       <Field label="Job title" name="title" placeholder="e.g. Leaking kitchen tap" required minLength={5} maxLength={120} />
       <Area label="Describe the job" name="details" required minLength={20} maxLength={3000} />
+      <PhotoInput label={`Photos of the job (optional, up to ${JOB_MAX})`} max={JOB_MAX} />
       <Field label="Postcode" name="postcode" defaultValue={postcode} required maxLength={10} autoComplete="postal-code" />
       <Field label="Your name" name="name" required maxLength={100} autoComplete="name" />
       <Field label="Email" name="email" type="email" defaultValue={email} required maxLength={200} autoComplete="email" />

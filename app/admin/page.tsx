@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { moderateReview, moderateTrader } from "@/lib/actions";
+import { Photos } from "@/components/Photos";
+import { moderateReview, moderateTrader, removePhoto } from "@/lib/actions";
+import { galleryOf } from "@/lib/photos";
 import { requireAdmin } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
 import type { Review, Trader } from "@/lib/types";
@@ -9,10 +11,14 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export default async function Page() {
   const { sb } = await requireAdmin();
   const [{ data: traders }, { data: reviews }] = await Promise.all([
-    sb.from("traders").select("*").order("status", { ascending: false }).order("created_at", { ascending: false }).limit(200),
+    sb.from("trader_listings").select("*").order("status", { ascending: false }).order("created_at", { ascending: false }).limit(200),
     sb.from("reviews").select("*, traders(business_name)").eq("status", "pending").order("created_at").limit(100),
   ]);
   const list = ((traders ?? []) as Trader[]).sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending"));
+  const extra = await Promise.all(list.map(async (t) => ({
+    email: (await sb.rpc("trader_email", { p_trader: t.id })).data as string | null,
+    gallery: await galleryOf(sb, t.id),
+  })));
   return (
     <div className="wrap max-w-3xl space-y-8 py-10">
       <h1 className="text-3xl">Admin</h1>
@@ -32,10 +38,11 @@ export default async function Page() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl">Traders ({list.length})</h2>
-        {list.map((t) => (
+        {list.map((t, i) => (
+          <div key={t.id} className="space-y-2">
           <form key={`${t.id}-${t.status}-${t.checked_id}-${t.checked_insurance}-${t.checked_address}`} action={moderateTrader} className="card space-y-2 text-sm">
             <p className="text-base font-semibold">{t.business_name}</p>
-            <p>{t.trade_slugs.map(tradeName).join(", ")} · {t.coverage.join(", ")} · {t.email} · {t.phone}</p>
+            <p>{t.trade_slugs.map(tradeName).join(", ")} · {t.coverage.join(", ")} · {extra[i].email} · {t.phone}</p>
             <p className="whitespace-pre-line">{t.description}</p>
             <input type="hidden" name="id" value={t.id} />
             <div className="flex flex-wrap gap-4">
@@ -50,6 +57,14 @@ export default async function Page() {
               <button className="btn">Save</button>
             </div>
           </form>
+          {extra[i].gallery.map((g) => (
+            <form key={g.path} action={removePhoto} className="inline-block w-28 align-top mr-2">
+              <input type="hidden" name="path" value={g.path} />
+              <Photos urls={[g.url]} alt={t.business_name} />
+              <button className="btn-alt w-full text-sm">Remove</button>
+            </form>
+          ))}
+          </div>
         ))}
       </section>
     </div>

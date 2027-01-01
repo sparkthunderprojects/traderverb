@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Area, Field } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
-import { replyToReview, saveTrader } from "@/lib/actions";
+import { PhotoInput } from "@/components/PhotoInput";
+import { Photos } from "@/components/Photos";
+import { addPhotos, removePhoto, replyToReview, saveTrader } from "@/lib/actions";
+import { GALLERY_MAX, galleryOf, jobPhotos } from "@/lib/photos";
 import { requireUser } from "@/lib/supabase";
 import { TRADES, matchesJob, servicesOf, tradeName } from "@/lib/trades";
 import type { Lead, Review, Trader } from "@/lib/types";
@@ -33,6 +36,11 @@ export default async function Page() {
       (matchesJob(t.trade_slugs, x.trade_slug) && t.coverage.some((c) => c === x.outcode || c === x.outcode.match(/^[A-Z]+/)?.[0])));
     reviews = (r.data ?? []) as Review[];
   }
+  const [email, gallery, photos] = await Promise.all([
+    t ? sb.rpc("trader_email", { p_trader: t.id }).then((r) => r.data as string | null) : null,
+    t ? galleryOf(sb, t.id) : [],
+    jobPhotos(sb, leads.map((l) => l.id)),
+  ]);
   return (
     <div className="wrap max-w-3xl space-y-8 py-10">
       <div className="flex items-center gap-3"><h1 className="mr-auto text-3xl">Trader dashboard</h1><Link href="/account" className="btn-alt">My account</Link></div>
@@ -47,6 +55,7 @@ export default async function Page() {
                 <h3>{l.title} {l.trader_id && <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs">Sent to you</span>}</h3>
                 <p className="text-sm text-slate-500">{tradeName(l.trade_slug)} · {l.outcode} · {fmtDate(l.created_at)}</p>
                 <p className="my-2 whitespace-pre-line">{l.details}</p>
+                <Photos urls={photos[l.id]} alt={l.title} />
                 <p className="text-sm font-semibold">{l.name} · <a className="underline" href={`mailto:${l.email}`}>{l.email}</a>{l.phone && <> · <a className="underline" href={`tel:${l.phone}`}>{l.phone}</a></>}</p>
               </article>
             ))}
@@ -65,6 +74,27 @@ export default async function Page() {
             </section>
           )}
         </>
+      )}
+      {t && (
+        <section className="card space-y-3">
+          <h2 className="text-xl">Photos of your work ({gallery.length} of {GALLERY_MAX})</h2>
+          {gallery.length > 0 && (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {gallery.map((g) => (
+                <form key={g.path} action={removePhoto} className="space-y-1">
+                  <input type="hidden" name="path" value={g.path} />
+                  <Photos urls={[g.url]} alt={t.business_name} />
+                  <button className="btn-alt w-full text-sm">Remove</button>
+                </form>
+              ))}
+            </div>
+          )}
+          {gallery.length < GALLERY_MAX && (
+            <ActionForm key={gallery.length} action={addPhotos} submit="Upload photos" keep>
+              <PhotoInput label="Add photos (up to 4 at a time)" max={Math.min(4, GALLERY_MAX - gallery.length)} />
+            </ActionForm>
+          )}
+        </section>
       )}
       <section className="card">
         <h2 className="mb-4 text-xl">{t ? "Edit your profile" : "Create your business profile"}</h2>
@@ -90,8 +120,9 @@ export default async function Page() {
           <Field label="Town or city" name="town" defaultValue={t?.town} maxLength={80} />
           <Field label="Areas covered (e.g. SW18, SW19, CR)" name="coverage" defaultValue={t?.coverage.join(", ")} required />
           <Field label="Public phone number" name="phone" type="tel" defaultValue={t?.phone} required minLength={7} maxLength={30} />
-          <Field label="Email for job requests" name="email" type="email" defaultValue={t?.email ?? user.email} required maxLength={200} />
+          <Field label="Email for job requests (not shown publicly)" name="email" type="email" defaultValue={email ?? user.email} required maxLength={200} />
           <Field label="Website (optional)" name="website" type="url" defaultValue={t?.website ?? ""} />
+          <label className="flex gap-3 text-sm"><input type="checkbox" name="alerts" defaultChecked={t?.alerts ?? true} className="mt-1" /><span>Email me about new jobs and reviews</span></label>
         </ActionForm>
       </section>
     </div>

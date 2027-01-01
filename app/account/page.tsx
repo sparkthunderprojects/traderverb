@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Photos } from "@/components/Photos";
 import { closeLead, signOut } from "@/lib/actions";
+import { jobPhotos } from "@/lib/photos";
 import { requireUser } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
 import type { Lead } from "@/lib/types";
@@ -14,6 +16,7 @@ export default async function Page() {
     sb.from("leads").select("*").eq("customer_id", user.id).order("created_at", { ascending: false }),
     sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle(),
   ]);
+  const photos = await jobPhotos(sb, (leads ?? []).map((l) => l.id));
   return (
     <div className="wrap max-w-3xl space-y-6 py-10">
       <div className="flex flex-wrap items-center gap-3">
@@ -31,6 +34,7 @@ export default async function Page() {
             <h3>{l.title}</h3>
             <p className="text-sm text-slate-500">{tradeName(l.trade_slug)} · {l.outcode} · {fmtDate(l.created_at)} · {l.status}</p>
             <p className="my-2 whitespace-pre-line">{l.details}</p>
+            <Photos urls={photos[l.id]} alt={l.title} />
             {l.status === "open" && <form action={closeLead}><input type="hidden" name="id" value={l.id} /><button className="btn-alt text-sm">Close request</button></form>}
           </article>
         ))}

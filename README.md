@@ -19,7 +19,7 @@ In the Cloudflare dashboard: Workers & Pages > Create > import this repository.
 - Build command: `npm run cf:build`
 - Deploy command: `npx opennextjs-cloudflare deploy`
 - Build variables: none needed, the public values are in `.env.production`
-- Runtime variables (optional): secret `RESEND_API_KEY`, variable `EMAIL_FROM`
+- Email alerts are sent by the database. Verify `traderverb.com` in Resend, then add a Supabase Vault secret named `traderverb_resend_key`
 
 The NEXT_PUBLIC values are read at build time, so redeploy after changing them.
 `wrangler.jsonc` attaches traderverb.com and traderverb.co.uk (with www). Delete any conflicting
