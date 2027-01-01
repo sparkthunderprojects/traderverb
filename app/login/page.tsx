@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   );
   if (traders) {
     return (
-      <AccessShell title="Sign in" subtitle="Manage your jobs, quotes and invoices." cards
+      <AccessShell title="Sign in" subtitle="Manage your jobs, quotes and invoices."
         side={<>
           <p>New to Traderverb? <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-bold text-navy underline">Create a trader account</Link></p>
           <p>Not a tradesperson? <a href={`${SITE_URL}/login`} className="font-bold text-navy underline">Log in on Traderverb</a></p>
