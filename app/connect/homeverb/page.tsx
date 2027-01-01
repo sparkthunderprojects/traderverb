@@ -33,12 +33,12 @@ export default function Page() {
       <section className="overflow-hidden bg-gradient-to-b from-white to-mist">
         <div className="lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1.05fr]">
           <div className="py-12 pl-4 pr-6 sm:pl-6 sm:py-16 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pl-10">
-            <div className="flex w-fit items-center gap-3 rounded-[14px] border border-[#dbe3ef] bg-white px-4 py-3 shadow-[0_10px_30px_-18px_rgba(2,32,79,0.35)] sm:gap-[18px] sm:px-[22px]">
+            <div className="flex w-fit items-center max-w-full gap-2 rounded-[14px] border border-[#dbe3ef] bg-white px-3 py-3 shadow-[0_10px_30px_-18px_rgba(2,32,79,0.35)] sm:gap-[18px] sm:px-[22px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Traderverb" height={30} className="h-6 w-auto sm:h-[30px]" />
+              <img src="/logo.png" alt="Traderverb" height={30} className="h-5 w-auto sm:h-[30px]" />
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy sm:h-[34px] sm:w-[34px]" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg></span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/homeverb-logo.png" alt="Homeverb" height={30} className="h-6 w-auto sm:h-[30px]" />
+              <img src="/homeverb-logo.png" alt="Homeverb" height={30} className="h-5 w-auto sm:h-[30px]" />
             </div>
             <h1 className="mt-8 max-w-xl text-4xl font-extrabold leading-[1.07] sm:text-5xl lg:text-[54px]">Be on the list letting agents contact.</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#33476a]">Homeverb is where letting agents run the homes they manage. Choose the Contractor profile on Traderverb and you are added to the list of tradespeople those agents can contact for repairs, maintenance and building work.</p>
