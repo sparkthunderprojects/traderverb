@@ -6,7 +6,7 @@ import type { Plan } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Traderverb for traders",
-  description: "Create a free trade profile, receive job requests, send quotes and invoices and keep your insurance and qualifications in date.",
+  description: "Create a trade profile, receive job requests, send quotes and invoices and keep your insurance and qualifications in date.",
   alternates: { canonical: "/for-traders" },
 };
 
@@ -34,31 +34,32 @@ const PROMISES = [
   ["Paid placement is labelled", "Featured listings appear first in search and are always labelled as paid placement."],
 ];
 const FALLBACK: Plan[] = [
-  { id: "free", name: "Free", sort: 1, price_pence: 0, monthly_jobs: null, blurb: "Profile, photos, reviews, job requests, quotes and invoices." },
-  { id: "plus", name: "Plus", sort: 2, price_pence: 2000, monthly_jobs: null, blurb: "Everything in Free, for one flat monthly rate." },
-  { id: "pro", name: "Contractor profile", sort: 3, price_pence: 4000, monthly_jobs: null, blurb: "Everything in Plus, and a place on the list of tradespeople that letting agents can contact." },
+  { id: "plus", name: "Standard", sort: 2, price_pence: 2000, monthly_jobs: null, blurb: "Profile, photos, reviews, job requests, quotes and invoices, for one flat monthly rate." },
+  { id: "pro", name: "Contractor profile", sort: 3, price_pence: 4000, monthly_jobs: null, blurb: "Everything in Standard, and a place on the list of tradespeople that letting agents can contact." },
 ] as Plan[];
 
 export default async function Page() {
   const sb = await db();
   const fromDb = sb ? ((await sb.from("plans").select("*").order("sort")).data ?? []) as Plan[] : [];
-  const plans = fromDb.length ? fromDb : FALLBACK;
+  const plans = (fromDb.length ? fromDb : FALLBACK).filter((x) => (x.price_pence ?? 0) > 0);
   return (
     <>
       <section className="overflow-hidden" style={{ backgroundColor: "#fc8c38" }}>
-        <div className="wrap grid items-center gap-6 py-14 md:grid-cols-2 md:py-20">
-          <div>
+        <div className="lg:grid lg:min-h-[880px] lg:grid-cols-2">
+          <div className="py-14 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:py-12" style={{ paddingLeft: "max(1rem, calc((100vw - 72rem) / 2 + 1.5rem))", paddingRight: "1.5rem" }}>
             <p className="text-sm font-semibold text-navy">Traderverb for traders</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">Run your trade business from one place.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#0b1d3f]">Create a free profile, receive job requests for your trades and postcodes, send quotes and invoices, and keep your insurance and qualifications in date.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#0b1d3f]">Create a profile, receive job requests for your trades and postcodes, send quotes and invoices, and keep your insurance and qualifications in date.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/join" className="inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-[#0b2f6b]">Join free</Link>
+              <Link href="/join" className="inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-[#0b2f6b]">Join Traderverb</Link>
               <Link href="#plans" className="inline-flex items-center justify-center rounded-full border-[1.5px] border-navy px-7 py-3.5 font-semibold text-navy transition hover:bg-white/30">See the plans</Link>
             </div>
             <p className="mt-6 max-w-lg text-sm text-[#0b1d3f]">For plumbers, electricians, builders, roofers, decorators and other trades. You agree the work and the price directly with your customer.</p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/traders-banner.webp" alt="" width={1400} height={983} className="mx-auto w-full max-w-xl md:max-w-none" />
+          <div className="hidden items-center justify-center p-6 lg:flex"><img src="/traders-banner.webp" alt="" width={1400} height={983} className="max-h-[560px] w-full object-contain" /></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <div className="h-56 px-4 pb-10 lg:hidden"><img src="/traders-banner.webp" alt="" width={1400} height={983} className="h-full w-full object-contain object-right" /></div>
         </div>
       </section>
 
@@ -93,17 +94,17 @@ export default async function Page() {
 
       <section id="plans" className="wrap scroll-mt-6 py-16 sm:py-20" aria-labelledby="plansh">
         <h2 id="plansh" className="text-3xl">Plans</h2>
-        <p className="mt-3 max-w-2xl text-lg text-slate-600">Start free. Paid plans are a flat monthly rate. Paid plans are arranged with us, and no payment is taken on this site.</p>
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
+        <p className="mt-3 max-w-2xl text-lg text-slate-600">Two plans, each a flat monthly rate. Plans are arranged with us, and no payment is taken on this site.</p>
+        <div className="mt-9 grid max-w-4xl gap-4 md:grid-cols-2">
           {plans.map((x) => {
             const agents = x.id === "pro";
             return (
               <div key={x.id} className={`card flex flex-col ${agents ? "!border-2 !border-brand" : ""}`}>
                 {agents && <span className="mb-2 w-fit rounded-full bg-brand/15 px-3 py-0.5 text-xs font-bold text-brand-dark">Letting agents&apos; list, coming soon</span>}
                 <h3 className="text-xl">{x.name}</h3>
-                <p className="mt-2 text-2xl font-bold text-navy">{x.price_pence == null ? "Price to be announced" : x.price_pence === 0 ? "Free" : <>{money(x.price_pence)} <span className="text-sm font-semibold">+ VAT a month</span></>}</p>
+                <p className="mt-2 text-2xl font-bold text-navy">{x.price_pence == null ? "Price to be announced" : <>{money(x.price_pence ?? 0)} <span className="text-sm font-semibold">+ VAT a month</span></>}</p>
                 <p className="mt-2 flex-1 text-slate-600">{x.blurb}</p>
-                <Link href={x.price_pence === 0 ? "/join" : "/contact"} className={`mt-5 w-fit ${x.price_pence === 0 ? "btn" : "btn-alt"}`}>{x.price_pence === 0 ? "Join free" : "Ask us"}</Link>
+                <Link href="/contact" className="btn-alt mt-5 w-fit">Ask us</Link>
               </div>
             );
           })}
@@ -129,9 +130,9 @@ export default async function Page() {
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-navy px-8 py-10">
           <div>
             <h2 className="text-2xl !text-white">Ready to start?</h2>
-            <p className="mt-1 text-slate-300">Create a free account and submit your business profile.</p>
+            <p className="mt-1 text-slate-300">Create an account and submit your business profile.</p>
           </div>
-          <Link href="/join" className="btn">Join free</Link>
+          <Link href="/join" className="btn">Join Traderverb</Link>
         </div>
       </section>
     </>

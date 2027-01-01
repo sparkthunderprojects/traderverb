@@ -9,18 +9,19 @@ export const metadata: Metadata = { title: "Plans for traders", description: "Tr
 export default async function Page() {
   const sb = await db();
   const plans = (sb ? (await sb.from("plans").select("*").order("sort")).data ?? [] : []) as Plan[];
+  const paid = plans.filter((x) => (x.price_pence ?? 0) > 0);
   return (
     <div className="wrap py-10">
       <h1 className="mb-2 text-3xl">Plans for traders</h1>
-      <p className="mb-6">Start free. Paid plans and featured listings are arranged with us. No payment is taken on this site.</p>
-      <div className="grid gap-4 md:grid-cols-3">
-        {plans.map((x) => (
+      <p className="mb-6">Two plans, each a flat monthly rate. Plans and featured listings are arranged with us. No payment is taken on this site.</p>
+      <div className="grid gap-4 max-w-4xl md:grid-cols-2">
+        {paid.map((x) => (
           <div key={x.id} className="card space-y-3">
             <h2 className="text-xl">{x.name}</h2>
-            <p className="text-2xl font-bold text-navy">{x.price_pence == null ? "Price to be announced" : x.price_pence === 0 ? "Free" : `${money(x.price_pence)} + VAT a month`}</p>
+            <p className="text-2xl font-bold text-navy">{`${money(x.price_pence ?? 0)} + VAT a month`}</p>
             <p>{x.blurb}</p>
             {x.monthly_jobs != null && <p className="text-sm">Accept up to {x.monthly_jobs} jobs a month.</p>}
-            <Link href={x.price_pence === 0 ? "/join" : "/contact"} className="btn-alt">{x.price_pence === 0 ? "Join free" : "Ask us"}</Link>
+            <Link href="/contact" className="btn-alt">Ask us</Link>
           </div>
         ))}
       </div>
