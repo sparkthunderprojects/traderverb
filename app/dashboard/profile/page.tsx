@@ -4,7 +4,8 @@ import { ActionForm } from "@/components/Forms";
 import { PhotoInput } from "@/components/PhotoInput";
 import { Photos } from "@/components/Photos";
 import { addPhotos, removePhoto, saveTrader } from "@/lib/actions";
-import { GALLERY_MAX, galleryOf } from "@/lib/photos";
+import { savePhoto } from "@/lib/actions-polish";
+import { GALLERY_MAX, albumsOf } from "@/lib/photos";
 import { requireUser } from "@/lib/supabase";
 import { TRADES, servicesOf } from "@/lib/trades";
 import type { Trader } from "@/lib/types";
@@ -17,7 +18,7 @@ export default async function Page() {
   const t = data as Trader | null;
   const [email, gallery] = await Promise.all([
     t ? sb.rpc("trader_email", { p_trader: t.id }).then((r) => r.data as string | null) : null,
-    t ? galleryOf(sb, t.id) : [],
+    t ? albumsOf(sb, t.id) : [],
   ]);
   return (
     <>
@@ -28,11 +29,17 @@ export default async function Page() {
           {gallery.length > 0 && (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {gallery.map((g) => (
-                <form key={g.path} action={removePhoto} className="space-y-1">
-                  <input type="hidden" name="path" value={g.path} />
+                <div key={g.path} className="space-y-1">
                   <Photos urls={[g.url]} alt={t.business_name} />
-                  <button className="btn-alt w-full text-sm">Remove</button>
-                </form>
+                  {g.cover && <p className="text-xs font-bold text-brand-dark">Cover image</p>}
+                  <form action={savePhoto} className="space-y-1">
+                    <input type="hidden" name="path" value={g.path} />
+                    <input name="album" defaultValue={g.album} maxLength={40} placeholder="Album name" aria-label="Album name" className="input !px-3 !py-2 text-sm" />
+                    <button className="btn-alt w-full !py-1.5 text-sm">Save album</button>
+                    {!g.cover && <button name="cover" value="yes" className="btn-alt w-full !py-1.5 text-sm">Use as cover</button>}
+                  </form>
+                  <form action={removePhoto}><input type="hidden" name="path" value={g.path} /><button className="btn-alt w-full !py-1.5 text-sm">Remove</button></form>
+                </div>
               ))}
             </div>
           )}

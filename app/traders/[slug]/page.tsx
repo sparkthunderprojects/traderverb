@@ -8,7 +8,7 @@ import { ActionForm } from "@/components/Forms";
 import { Photos } from "@/components/Photos";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead, submitReview } from "@/lib/actions";
-import { galleryOf } from "@/lib/photos";
+import { albumsOf } from "@/lib/photos";
 import { dayLabel, money, nextDays } from "@/lib/money";
 import { db } from "@/lib/supabase";
 import { tradeName } from "@/lib/trades";
@@ -45,7 +45,7 @@ export default async function Page({ params }: P) {
   const reviews = (rev ?? []) as Review[];
   const days = nextDays(14);
   const [gallery, services, quals, busy] = await Promise.all([
-    galleryOf(sb, t.id),
+    albumsOf(sb, t.id),
     sb.from("trader_services").select("*").eq("trader_id", t.id).order("created_at").then((r) => (r.data ?? []) as Service[]),
     sb.rpc("trader_qualifications", { p_trader: t.id }).then((r) => (r.data ?? []) as { label: string }[]),
     sb.from("trader_busy").select("day").eq("trader_id", t.id).gte("day", days[0]).lte("day", days[13]).then((r) => new Set((r.data ?? []).map((x) => x.day))),
@@ -58,6 +58,10 @@ export default async function Page({ params }: P) {
   };
   return (
     <div className="wrap grid gap-8 py-8 lg:grid-cols-[1.5fr_1fr]">
+      {gallery.some((g) => g.cover) && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={gallery.find((g) => g.cover)!.url} alt={`Cover image for ${t.business_name}`} className="col-span-full aspect-[3/1] w-full rounded-2xl object-cover" />
+      )}
       {/* Escape "<" so profile text cannot close the script tag. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <div className="space-y-6">
@@ -68,7 +72,16 @@ export default async function Page({ params }: P) {
           <Badges t={t} />
         </header>
         <section><h2 className="mb-2 text-xl">About</h2><p className="whitespace-pre-line">{t.description || "This business has not added a description yet."}</p></section>
-        {gallery.length > 0 && <section><h2 className="mb-2 text-xl">Photos of their work</h2><Photos urls={gallery.map((g) => g.url)} alt={`Work by ${t.business_name}`} /></section>}
+        {gallery.length > 0 && (
+          <section><h2 className="mb-2 text-xl">Photos of their work</h2>
+            {[...new Set(gallery.map((g) => g.album))].sort().map((album) => (
+              <div key={album}>
+                {album && <h3 className="mt-3">{album}</h3>}
+                <Photos urls={gallery.filter((g) => g.album === album).map((g) => g.url)} alt={`${album || "Work"} by ${t.business_name}`} />
+              </div>
+            ))}
+          </section>
+        )}
         {quals.length > 0 && <section><h2 className="mb-2 text-xl">Qualifications checked</h2><ul className="list-disc pl-6">{quals.map((x) => <li key={x.label}>{x.label}</li>)}</ul></section>}
         {services.length > 0 && (
           <section className="space-y-3">

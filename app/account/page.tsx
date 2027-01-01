@@ -14,10 +14,11 @@ const COLS = "id, trader_id, customer_id, trade_slug, title, details, outcode, s
 
 export default async function Page() {
   const { sb, user } = await requireUser("/account");
-  const [{ data }, { data: admin }, { data: q }] = await Promise.all([
+  const [{ data }, { data: admin }, { data: q }, { data: so }] = await Promise.all([
     sb.from("leads").select(COLS).eq("customer_id", user.id).order("created_at", { ascending: false }),
     sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle(),
     sb.rpc("my_quotes"),
+    sb.rpc("my_signoffs"),
   ]);
   const leads = (data ?? []) as Lead[];
   const quotes = (q ?? []) as { lead_id: string; token: string; kind: string; number: number; status: string }[];
@@ -57,6 +58,7 @@ export default async function Page() {
               );
             })}
             {quotes.filter((x) => x.lead_id === l.id).map((x) => <p key={x.token} className="text-sm"><Link href={`/q/${x.token}`} className="underline">View {x.kind} {x.number}</Link> ({x.status})</p>)}
+            {((so ?? []) as { lead_id: string; token: string; signed_at: string | null }[]).filter((x) => x.lead_id === l.id).map((x) => <p key={x.token} className="text-sm"><Link href={`/s/${x.token}`} className="underline">{x.signed_at ? "View signed sign-off form" : "Sign off this job"}</Link></p>)}
             {l.status === "open" && <form action={closeLead}><input type="hidden" name="id" value={l.id} /><button className="btn-alt text-sm">Close job</button></form>}
           </article>
         ))}

@@ -31,3 +31,12 @@ export async function jobPhotos(sb: Client, ids: string[]) {
   }));
   return out;
 }
+
+export type Photo = { path: string; url: string; album: string; cover: boolean };
+
+/** Gallery photos with their album name and cover choice. */
+export async function albumsOf(sb: Client, traderId: string): Promise<Photo[]> {
+  const [photos, { data }] = await Promise.all([galleryOf(sb, traderId), sb.from("photo_meta").select("path, album, is_cover").eq("trader_id", traderId)]);
+  const meta = new Map((data ?? []).map((m) => [m.path, m]));
+  return photos.map((p) => ({ ...p, album: meta.get(p.path)?.album ?? "", cover: Boolean(meta.get(p.path)?.is_cover) }));
+}

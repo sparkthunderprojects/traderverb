@@ -24,6 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       .order(sort === "newest" ? "created_at" : "review_count", { ascending: false }).limit(50);
     traders = (data ?? []) as Trader[];
     failed = Boolean(error);
+    if (traders.length) await sb.rpc("bump_appearances", { p_traders: traders.map((t) => t.id) });
   }
   const href = (s: string) => `/search?trade=${trade?.slug}&postcode=${oc}&sort=${s}`;
   return (

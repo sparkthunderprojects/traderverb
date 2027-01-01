@@ -4,9 +4,10 @@ import { Area, Field } from "@/components/Field";
 import { Photos } from "@/components/Photos";
 import { replyToReview } from "@/lib/actions";
 import { respond, updateJob } from "@/lib/actions-jobs";
-import { dayLabel, fmtDateTime, isoToUk } from "@/lib/money";
+import { dayLabel, fmtDateTime, isoToUk, nextDays } from "@/lib/money";
 import { myListing } from "@/lib/me";
-import { jobPhotos } from "@/lib/photos";
+import { tips } from "@/lib/tips";
+import { galleryOf, jobPhotos } from "@/lib/photos";
 import { matchesJob, tradeName } from "@/lib/trades";
 import type { Lead, Response, Review } from "@/lib/types";
 import { fmtDate } from "@/lib/util";
@@ -48,13 +49,31 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     reviews = (r.data ?? []) as Review[];
     for (const row of n.data ?? []) notes.set(row.lead_id, row.body);
   }
+  const since = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
+  const [seen, viewed, meta, docs, services, gallery] = await Promise.all([
+    sb.from("trader_appearances").select("n").eq("trader_id", t.id).gte("day", since),
+    sb.from("trader_views").select("views").eq("trader_id", t.id).gte("day", since),
+    sb.from("photo_meta").select("path").eq("trader_id", t.id).eq("is_cover", true),
+    sb.from("trader_documents").select("expires_on, status").eq("trader_id", t.id),
+    sb.from("trader_services").select("id").eq("trader_id", t.id),
+    galleryOf(sb, t.id),
+  ]);
+  const appearances = (seen.data ?? []).reduce((a, x) => a + x.n, 0);
+  const views = (viewed.data ?? []).reduce((a, x) => a + x.views, 0);
+  const contacts = responses.filter((r) => r.status === "accepted").length;
   const answer = new Map(responses.map((r) => [r.lead_id, r]));
   const fresh = leads.filter((l) => !answer.has(l.id));
   const mine = leads.filter((l) => answer.get(l.id)?.status === "accepted");
-  const [photos, contacts] = await Promise.all([
+  const [photos, details] = await Promise.all([
     jobPhotos(sb, [...fresh, ...mine].map((l) => l.id)),
     Promise.all(mine.map(async (l) => [l.id, (await sb.rpc("lead_contact", { p_lead: l.id })).data?.[0]] as const)).then((x) => new Map(x)),
   ]);
+  const limit = nextDays(31)[30];
+  const todo = tips(t, {
+    unanswered: fresh.length, unreplied: reviews.filter((r) => !r.trader_reply).length,
+    expiring: (docs.data ?? []).filter((d) => d.status === "approved" && d.expires_on && d.expires_on < limit).length,
+    photos: gallery.length, cover: Boolean(meta.data?.length), services: services.data?.length ?? 0, documents: docs.data?.length ?? 0,
+  });
   const head = (l: Lead) => (
     <>
       <h3>{l.title} {l.trader_id && <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs">Sent to you</span>}</h3>
@@ -70,7 +89,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
       {problem && PROBLEMS[problem] && <p role="alert" className="rounded-xl bg-red-50 p-3 text-red-800">{PROBLEMS[problem]}</p>}
       {t.status === "approved" && (
         <>
-          <section className="space-y-3">
+          <dl className="grid grid-cols-3 gap-2 text-center">
+            {([["Search appearances", appearances], ["Profile views", views], ["Jobs accepted", contacts]] as const).map(([label, value]) => (
+              <div key={label} className="card !p-3"><dd className="text-2xl font-bold text-navy">{value}</dd><dt className="text-xs">{label}</dt></div>
+            ))}
+          </dl>
+          <p className="-mt-4 text-xs text-slate-500">Appearances and views cover the last 30 days. Jobs accepted is your total.</p>
+          {todo.length > 0 && (
+            <section className="card"><h2 className="mb-2 text-lg">To do</h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm">{todo.map((x) => <li key={x.text}><Link href={x.href} className="underline">{x.text}</Link></li>)}</ul>
+            </section>
+          )}
+          <section id="new" className="space-y-3">
             <h2 className="text-xl">New requests ({fresh.length})</h2>
             {!fresh.length && <p>No new requests right now.</p>}
             {fresh.map((l) => (
@@ -88,7 +118,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
           <section className="space-y-3">
             <h2 className="text-xl">Your jobs ({mine.length})</h2>
             {mine.map((l) => {
-              const r = answer.get(l.id)!, c = contacts.get(l.id);
+              const r = answer.get(l.id)!, c = details.get(l.id);
               return (
                 <article key={l.id} className="card space-y-3">
                   {head(l)}
@@ -97,6 +127,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
                   <div className="flex flex-wrap gap-2">
                     <Link href={`/messages/${l.id}/${t.id}`} className="btn-alt text-sm">Messages</Link>
                     <Link href={`/dashboard/quotes/edit?lead=${l.id}`} className="btn-alt text-sm">Write a quote</Link>
+                    <Link href={`/dashboard/signoff/${l.id}`} className="btn-alt text-sm">Sign-off form</Link>
                   </div>
                   <details>
                     <summary className="cursor-pointer text-sm font-semibold">Update stage, visit and notes</summary>
@@ -116,7 +147,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
             })}
           </section>
           {reviews.length > 0 && (
-            <section className="space-y-3">
+            <section id="reviews" className="space-y-3">
               <h2 className="text-xl">Your reviews</h2>
               {reviews.map((r) => (
                 <form key={r.id} action={replyToReview} className="card space-y-2">
