@@ -24,7 +24,11 @@ export async function middleware(req: NextRequest) {
     if (path === "/") return NextResponse.redirect(`https://${TRADERS_HOST}/dashboard`, 307);
     if (!isFile && !own.some((o) => path === o || path.startsWith(`${o}/`))) return NextResponse.redirect(`https://${PRIMARY}${path}${search}`, 307);
   }
-  let res = NextResponse.next({ request: req });
+  // Sign-in, sign-up and password pages on the traders address are full-page screens with no site header or footer.
+  const bare = onTraders && ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path);
+  const reqHeaders = new Headers(req.headers);
+  if (bare) reqHeaders.set("x-bare", "1");
+  let res = (bare ? NextResponse.next({ request: { headers: reqHeaders } }) : NextResponse.next({ request: req }));
   if (onTraders) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -34,7 +38,7 @@ export async function middleware(req: NextRequest) {
       getAll: () => req.cookies.getAll(),
       setAll: (list) => {
         list.forEach((c) => req.cookies.set(c.name, c.value));
-        res = NextResponse.next({ request: req });
+        res = (bare ? NextResponse.next({ request: { headers: reqHeaders } }) : NextResponse.next({ request: req }));
         if (onTraders) res.headers.set("X-Robots-Tag", "noindex, nofollow");
         list.forEach((c) => res.cookies.set(c.name, c.value, c.options));
       },

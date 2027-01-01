@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const bare = (await headers()).get("x-bare") === "1";
+  if (bare) return <html lang="en-GB"><body><main id="main">{children}</main></body></html>;
   return (
     <html lang="en-GB">
       <body>

@@ -73,3 +73,10 @@ body:has(.traders-area) header > .wrap { max-width: none; }
 .fx-day span {border:1px solid #e2e8f0;border-radius:8px;padding:6px 0;text-align:center;font-size:11px;color:#02204f}
 .fx-day .fx-x {background:#fee2e2;color:#991b1b;border-color:#fecaca}
 .fx-tabs{overflow:hidden}
+
+/* Sign-in screens on the traders address: a full-page navy screen like Homeverb 360's. */
+.acc { background: linear-gradient(160deg, #02204f 0%, #0a3370 100%); }
+.acc .input { border-radius: 3px; background: #fff; }
+.acc .btn { border-radius: 3px; background: #02204f; color: #fff; }
+.acc .btn:hover { background: #0a3370; }
+.acc .label { font-weight: 600; }
