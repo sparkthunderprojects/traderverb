@@ -12,3 +12,7 @@ h1, h2, h3 { @apply text-navy font-bold tracking-tight; }
 .prose-page p, .prose-page li { @apply mb-3 leading-7; }
 .prose-page ul { @apply list-disc pl-6; }
 .prose-page a { @apply underline; }
+
+/* Traderverb Connect pages run the header edge to edge, like Homeverb 360. */
+body:has(.connect-page) header > .wrap { max-width: none; }
+@media (min-width: 1024px) { body:has(.connect-page) header > .wrap { padding-inline: 2.5rem; } }

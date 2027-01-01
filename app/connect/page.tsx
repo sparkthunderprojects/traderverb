@@ -51,8 +51,9 @@ export default async function Page() {
   const plans = (fromDb.length ? fromDb : FALLBACK).filter((x) => (x.price_pence ?? 0) > 0);
   return (
     <>
+      <span className="connect-page hidden" />
       <div className="bg-navy text-white">
-        <div className="wrap flex h-11 items-center gap-6 overflow-x-auto whitespace-nowrap text-sm font-medium">
+        <div className="flex h-11 w-full items-center gap-6 px-4 sm:px-6 lg:px-10 overflow-x-auto whitespace-nowrap text-sm font-medium">
           <b className="border-r border-white/30 pr-6">Traderverb Connect</b>
           <a href="#tools">Tools</a><a href="#costs">Plans</a><Link href="/connect/homeverb">Homeverb</Link><a href="#start">How to start</a>
           <Link href="/join" className="ml-auto rounded-full bg-brand px-4 py-1 font-bold text-navy">Join Traderverb</Link>

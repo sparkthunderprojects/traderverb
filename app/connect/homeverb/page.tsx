@@ -29,8 +29,9 @@ const Logo = ({ src, alt }: { src: string; alt: string }) => (
 export default function Page() {
   return (
     <>
+      <span className="connect-page hidden" />
       <div className="bg-navy text-white">
-        <div className="wrap flex h-11 items-center gap-6 overflow-x-auto whitespace-nowrap text-sm font-medium">
+        <div className="flex h-11 w-full items-center gap-6 px-4 sm:px-6 lg:px-10 overflow-x-auto whitespace-nowrap text-sm font-medium">
           <Link href="/connect" className="border-r border-white/30 pr-6 font-bold">Traderverb Connect</Link>
           <Link href="/connect#tools">Tools</Link><Link href="/connect#costs">Plans</Link><span className="border-b-2 border-brand">Homeverb</span><a href="#start">How to start</a>
           <Link href="/join" className="ml-auto rounded-full bg-brand px-4 py-1 font-bold text-navy">Join Traderverb</Link>
