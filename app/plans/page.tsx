@@ -17,7 +17,7 @@ export default async function Page() {
         {plans.map((x) => (
           <div key={x.id} className="card space-y-3">
             <h2 className="text-xl">{x.name}</h2>
-            <p className="text-2xl font-bold text-navy">{x.price_pence == null ? "Price to be announced" : x.price_pence === 0 ? "Free" : `${money(x.price_pence)} a month`}</p>
+            <p className="text-2xl font-bold text-navy">{x.price_pence == null ? "Price to be announced" : x.price_pence === 0 ? "Free" : `${money(x.price_pence)} + VAT a month`}</p>
             <p>{x.blurb}</p>
             {x.monthly_jobs != null && <p className="text-sm">Accept up to {x.monthly_jobs} jobs a month.</p>}
             <Link href={x.price_pence === 0 ? "/join" : "/contact"} className="btn-alt">{x.price_pence === 0 ? "Join free" : "Ask us"}</Link>
