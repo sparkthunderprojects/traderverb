@@ -74,9 +74,12 @@ body:has(.traders-area) header > .wrap { max-width: none; }
 .fx-day .fx-x {background:#fee2e2;color:#991b1b;border-color:#fecaca}
 .fx-tabs{overflow:hidden}
 
-/* Sign-in screens on the traders address: a full-page navy screen like Homeverb 360's. */
-.acc { background: linear-gradient(160deg, #02204f 0%, #0a3370 100%); }
-.acc .input { border-radius: 3px; background: #fff; }
+/* Sign-in screens on the traders address: the Connect orange page with the tools picture, like Homeverb 360's. */
+.acc { background: #fc8c38; color: #0b1d3f; }
+.acc h1 { color: #02204f; }
+.acc-panel { background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.3)); border: 1px solid rgba(255,255,255,.7); backdrop-filter: blur(10px); box-shadow: 0 20px 50px rgba(2,32,79,.22); }
+.acc .input { border-radius: 2px; background: #fff; border-color: rgba(2,32,79,.25); }
 .acc .btn { border-radius: 3px; background: #02204f; color: #fff; }
 .acc .btn:hover { background: #0a3370; }
-.acc .label { font-weight: 600; }
+.acc .label { font-weight: 600; color: #02204f; }
+.acc a.underline, .acc .underline { color: #02204f; }
