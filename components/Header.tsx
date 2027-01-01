@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { currentUser } from "@/lib/supabase";
 
-const NAV = [["/trades", "All trades"], ["/how-it-works", "How it works"], ["/for-traders", "For traders"], ["/join", "Join as a trader"]];
+const NAV = [["/trades", "All trades"], ["/how-it-works", "How it works"], ["/connect", "Traderverb Connect"], ["/join", "Join as a trader"]];
 
 export async function Header() {
   const user = await currentUser();

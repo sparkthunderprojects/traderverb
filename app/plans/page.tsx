@@ -13,7 +13,7 @@ export default async function Page() {
   return (
     <div className="wrap py-10">
       <h1 className="mb-2 text-3xl">Plans for traders</h1>
-      <p className="mb-6">Two plans, each a flat monthly rate. Plans and featured listings are arranged with us. No payment is taken on this site.</p>
+      <p className="mb-6">Two plans, each a flat monthly rate that covers unlimited leads. No pay per lead. Plans and featured listings are arranged with us. No payment is taken on this site.</p>
       <div className="grid gap-4 max-w-4xl md:grid-cols-2">
         {paid.map((x) => (
           <div key={x.id} className="card space-y-3">
