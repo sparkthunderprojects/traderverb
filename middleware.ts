@@ -19,7 +19,7 @@ export async function middleware(req: NextRequest) {
   const onTraders = host === TRADERS_HOST;
   if (onTraders) {
     // Only the trader area lives here. Everything else, such as public profiles and the customer pages, stays on the main site.
-    const own = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/account", "/messages"];
+    const own = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/account", "/messages", "/team"];
     const isFile = /\.[a-z0-9]+$/i.test(path.split("/").pop() ?? "");
     if (path === "/") return NextResponse.redirect(`https://${TRADERS_HOST}/dashboard`, 307);
     if (!isFile && !own.some((o) => path === o || path.startsWith(`${o}/`))) return NextResponse.redirect(`https://${PRIMARY}${path}${search}`, 307);

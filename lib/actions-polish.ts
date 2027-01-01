@@ -6,7 +6,8 @@ import { field } from "./util";
 
 async function me() {
   const { sb, user } = await requireUser("/dashboard");
-  const { data } = await sb.from("traders").select("id, slug").eq("owner_id", user.id).maybeSingle();
+  const { data: id } = await sb.rpc("my_trader");
+  const { data } = id ? await sb.from("traders").select("id, slug").eq("id", id).maybeSingle() : { data: null };
   return { sb, t: data as { id: string; slug: string } | null };
 }
 

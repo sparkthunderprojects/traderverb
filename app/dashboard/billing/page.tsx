@@ -16,7 +16,8 @@ const ERR: Record<string, string> = {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ paid?: string; err?: string }> }) {
   const q = await searchParams;
-  const { sb, t } = await myListing("/dashboard/billing");
+  const { sb, t, owner } = await myListing("/dashboard/billing");
+  if (!owner) return (<><h1 className="text-3xl">Plan and billing</h1><p className="card">Only the account owner can see and change the plan and billing for {t.business_name}.</p></>);
   const [{ data: plans }, { data: sub }] = await Promise.all([sb.from("plans").select("*").order("sort"), sb.rpc("my_subscription")]);
   const paid = ((plans ?? []) as Plan[]).filter((x) => (x.price_pence ?? 0) > 0);
   const current = ((plans ?? []) as Plan[]).find((x) => x.id === t.plan);

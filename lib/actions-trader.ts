@@ -13,9 +13,9 @@ const EXT: Record<string, string> = { "application/pdf": "pdf", "image/jpeg": "j
 
 async function me() {
   const { sb, user } = await requireUser("/dashboard");
-  const { data } = await sb.from("traders").select("id").eq("owner_id", user.id).maybeSingle();
-  if (!data) redirect("/dashboard/profile");
-  return { sb, id: data.id as string };
+  const { data: id } = await sb.rpc("my_trader");
+  if (!id) redirect("/dashboard/profile");
+  return { sb, id: id as string };
 }
 
 export async function uploadDoc(_: FormState, f: FormData): Promise<FormState> {

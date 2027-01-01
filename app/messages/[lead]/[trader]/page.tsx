@@ -15,13 +15,14 @@ export default async function Page({ params }: { params: Promise<{ lead: string;
   const { lead, trader } = await params;
   if (!UUID.test(lead) || !UUID.test(trader)) notFound();
   const { sb, user } = await requireUser(`/messages/${lead}/${trader}`);
-  const [{ data: job }, { data: t }, { data: rows }, { data: resp }] = await Promise.all([
+  const [{ data: job }, { data: t }, { data: rows }, { data: resp }, { data: mine_id }] = await Promise.all([
     sb.from("leads").select("title, customer_id").eq("id", lead).maybeSingle(),
     sb.from("trader_listings").select("business_name, owner_id").eq("id", trader).maybeSingle(),
     sb.from("messages").select("*").eq("lead_id", lead).eq("trader_id", trader).order("created_at").limit(200),
     sb.from("lead_responses").select("status").eq("lead_id", lead).eq("trader_id", trader).maybeSingle(),
+    sb.rpc("my_trader"),
   ]);
-  if (!job || !t || resp?.status !== "accepted" || (job.customer_id !== user.id && t.owner_id !== user.id)) notFound();
+  if (!job || !t || resp?.status !== "accepted" || (job.customer_id !== user.id && mine_id !== trader)) notFound();
   const mine = job.customer_id === user.id ? "customer" : "trader";
   const other = mine === "customer" ? t.business_name : "Customer";
   return (

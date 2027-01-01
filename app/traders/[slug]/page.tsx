@@ -38,9 +38,10 @@ export default async function Page({ params }: P) {
   const t = await getTrader((await params).slug);
   if (!t) notFound();
   const sb = (await db())!;
-  const [{ data: rev }, { data: auth }] = await Promise.all([
+  const [{ data: rev }, { data: auth }, { data: myFirm }] = await Promise.all([
     sb.from("reviews").select("*").eq("trader_id", t.id).eq("status", "published").order("created_at", { ascending: false }).limit(100),
     sb.auth.getUser(),
+    sb.rpc("my_trader"),
   ]);
   const reviews = (rev ?? []) as Review[];
   const days = nextDays(14);
@@ -126,7 +127,7 @@ export default async function Page({ params }: P) {
           <h2 className="mb-3 text-xl">Write a review</h2>
           {!auth.user ? (
             <p><Link href={`/login?next=/traders/${t.slug}`} className="underline">Log in</Link> to review this business.</p>
-          ) : auth.user.id === t.owner_id ? (
+          ) : myFirm === t.id ? (
             <p>You cannot review your own business.</p>
           ) : (
             <ActionForm action={submitReview} submit="Submit review">

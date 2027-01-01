@@ -14,8 +14,17 @@ export const metadata: Metadata = { title: "Your profile", robots: { index: fals
 
 export default async function Page() {
   const { sb, user } = await requireUser("/dashboard/profile");
-  const { data } = await sb.from("trader_listings").select("*").eq("owner_id", user.id).maybeSingle();
+  const { data: firm } = await sb.rpc("my_trader");
+  const { data } = firm ? await sb.from("trader_listings").select("*").eq("id", firm).maybeSingle() : { data: null };
   const t = data as Trader | null;
+  if (t && t.owner_id !== user.id) {
+    return (
+      <>
+        <h1 className="text-3xl">Profile and photos</h1>
+        <p className="card">You are part of the team at {t.business_name}. Only the account owner can change the business profile and photos. You can work on jobs, messages, quotes and documents.</p>
+      </>
+    );
+  }
   const [email, gallery] = await Promise.all([
     t ? sb.rpc("trader_email", { p_trader: t.id }).then((r) => r.data as string | null) : null,
     t ? albumsOf(sb, t.id) : [],
