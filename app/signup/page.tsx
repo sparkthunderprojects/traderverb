@@ -12,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   const { next: n = "" } = await searchParams;
   const next = n || ((await headers()).get("host") === TRADERS_HOST ? "/dashboard" : "");
   return (
-    <div className="wrap max-w-md py-12">
+    <div className="wrap py-12"><div className="mx-auto max-w-md">
       <h1 className="mb-5 text-3xl">Create an account</h1>
       <ActionForm action={signUp} submit="Sign up">
         <input type="hidden" name="next" value={next} />
@@ -22,6 +22,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       </ActionForm>
       <p className="mt-4 text-sm">Already have an account with us or one of our sister sites, such as Homeverb? <Link href={`/login?next=${encodeURIComponent(next)}`} className="underline">Log in</Link> with it.</p>
       <p className="mt-2 text-sm">By signing up you accept our <Link href="/terms" className="underline">terms</Link> and <Link href="/privacy" className="underline">privacy notice</Link>.</p>
-    </div>
+    </div></div>
   );
 }

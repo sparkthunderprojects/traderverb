@@ -9,4 +9,4 @@ export const AUTH_ORIGIN = "https://traderverb.com";
 export const TRADERS_HOST = "traders.traderverb.co.uk";
 export const TRADERS_URL = `https://${TRADERS_HOST}`;
 // Set to true only once the address above is live. It sends /dashboard on the main site to the traders address.
-export const TRADERS_HOST_LIVE = false;
+export const TRADERS_HOST_LIVE = true;
