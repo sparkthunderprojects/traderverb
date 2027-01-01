@@ -62,7 +62,7 @@ export default async function Page() {
 
       <section className="overflow-hidden" style={{ backgroundColor: "#fc8c38" }}>
         <div className="lg:grid lg:min-h-[880px] lg:grid-cols-2">
-          <div className="py-14 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:py-12" style={{ paddingLeft: "max(1rem, calc((100vw - 72rem) / 2 + 1.5rem))", paddingRight: "1.5rem" }}>
+          <div className="py-14 pl-4 pr-6 sm:pl-6 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pl-10">
             <p className="text-sm font-semibold text-navy">Traderverb Connect, for tradespeople</p>
             <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.07] sm:text-5xl lg:text-[54px]">Be found. Quote fast. Keep the paperwork straight.</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#0b1d3f]">Traderverb Connect is where plumbers, electricians, builders, roofers and decorators get job requests, send quotes and invoices, and keep their insurance and qualifications in date.</p>

@@ -13,9 +13,9 @@ h1, h2, h3 { @apply text-navy font-bold tracking-tight; }
 .prose-page ul { @apply list-disc pl-6; }
 .prose-page a { @apply underline; }
 
-/* Traderverb Connect pages run the header edge to edge, like Homeverb 360. */
-body:has(.connect-page) header > .wrap { max-width: none; }
-@media (min-width: 1024px) { body:has(.connect-page) header > .wrap { padding-inline: 2.5rem; } }
+/* Traderverb Connect pages run full width, like Homeverb. */
+body:has(.connect-page) .wrap { max-width: none; }
+@media (min-width: 1024px) { body:has(.connect-page) .wrap { padding-inline: 2.5rem; } }
 
 /* Connect pages: logo left, menu centred, actions right. */
 @media (min-width: 768px) {
