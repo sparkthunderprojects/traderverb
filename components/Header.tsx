@@ -14,8 +14,10 @@ export async function Header() {
         <nav aria-label="Main" className="order-3 flex w-full gap-5 text-sm font-semibold text-navy md:order-none md:w-auto">
           {NAV.map(([h, l]) => <Link key={h} href={h} className="hover:text-brand-dark">{l}</Link>)}
         </nav>
-        <Link href={user ? "/account" : "/login"} className="btn-alt !px-4 !py-2 text-sm">{user ? "My account" : "Log in"}</Link>
-        <Link href="/post-a-job" className="btn !px-4 !py-2 text-sm">Post a job</Link>
+        <div className="hdr-actions flex items-center gap-2 sm:gap-6">
+          <Link href={user ? "/account" : "/login"} className="btn-alt !px-4 !py-2 text-sm">{user ? "My account" : "Log in"}</Link>
+          <Link href="/post-a-job" className="btn !px-4 !py-2 text-sm">Post a job</Link>
+        </div>
       </div>
     </header>
   );

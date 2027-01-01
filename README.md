@@ -7,7 +7,7 @@ Traderverb uses the "My sparkthunder" Supabase project (shared with Homeverb) in
 created by the files in `supabase/migrations`. Already applied: do not run them again.
 
 Sign in accounts are shared across the project. Still to do in Supabase:
-- Authentication > URL configuration: ADD redirect URL `https://traderverb.com/**` (leave the Site URL as it is).
+- Authentication > URL configuration: ADD redirect URLs `https://traderverb.co.uk/**` and `https://traderverb.com/**` (leave the Site URL as it is).
 - Confirmation and reset emails use the project's shared templates, so keep their wording brand neutral.
 
 ## 2. Run locally
@@ -23,7 +23,7 @@ In the Cloudflare dashboard: Workers & Pages > Create > import this repository.
 
 The NEXT_PUBLIC values are read at build time, so redeploy after changing them.
 `wrangler.jsonc` attaches traderverb.com and traderverb.co.uk (with www). Delete any conflicting
-A or CNAME records for those names first. The other three redirect to traderverb.com.
+A or CNAME records for those names first. The other three redirect to traderverb.co.uk, the main address.
 
 ## 4. Make yourself admin
 Sign up on the site (or use your existing account), then run in the SQL editor:

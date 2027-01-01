@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { FormState } from "@/components/Forms";
 import { GALLERY, GALLERY_MAX, JOBS, JOB_MAX, photoFiles } from "./photos";
-import { SITE_URL } from "./site";
+import { AUTH_ORIGIN } from "./site";
 import { db, requireAdmin, requireUser } from "./supabase";
 import { findTrade, optionBySlug } from "./trades";
 import { field, outcode, parseCoverage, safeNext, slugify } from "./util";
@@ -46,7 +46,7 @@ export async function signUp(_: FormState, f: FormData): Promise<FormState> {
   const next = safeNext(field(f, "next"));
   const { data, error } = await sb.auth.signUp({
     email: field(f, "email"), password,
-    options: { data: { full_name: field(f, "full_name") }, emailRedirectTo: `${SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}` },
+    options: { data: { full_name: field(f, "full_name") }, emailRedirectTo: `${AUTH_ORIGIN}/auth/confirm?next=${encodeURIComponent(next)}` },
   });
   if (error) return { error: error.message };
   if (data.session) redirect(next);
@@ -70,7 +70,7 @@ export async function signOut() {
 export async function forgotPassword(_: FormState, f: FormData): Promise<FormState> {
   const sb = await db();
   if (!sb) return OFFLINE;
-  await sb.auth.resetPasswordForEmail(field(f, "email"), { redirectTo: `${SITE_URL}/auth/confirm?next=/reset-password` });
+  await sb.auth.resetPasswordForEmail(field(f, "email"), { redirectTo: `${AUTH_ORIGIN}/auth/confirm?next=/reset-password` });
   return { ok: "If that email has an account, a reset link is on its way." };
 }
 

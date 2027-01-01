@@ -16,7 +16,7 @@ const PROMISES = [
   ["You control your profile", "Your wording, your trade, your areas. We show what you tell us, and say when it is stated by you."],
 ];
 const STEPS = [
-  ["Create a Traderverb account", "Sign up on traderverb.com."],
+  ["Create a Traderverb account", "Sign up on traderverb.co.uk."],
   ["Choose the Contractor profile", "Pick the Contractor profile plan."],
   ["Complete your profile", "Say what you do and where you work."],
   ["Be on the list", "Letting agents can find you and get in touch, once the list opens."],

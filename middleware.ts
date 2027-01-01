@@ -1,12 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ALIASES = ["www.traderverb.com", "traderverb.co.uk", "www.traderverb.co.uk"];
+const PRIMARY = "traderverb.co.uk";
+const ALIASES = ["www.traderverb.co.uk", "traderverb.com", "www.traderverb.com"];
 
 export async function middleware(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
   if (ALIASES.includes(host)) {
-    return NextResponse.redirect(new URL(req.nextUrl.pathname + req.nextUrl.search, "https://traderverb.com"), 301);
+    return NextResponse.redirect(new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${PRIMARY}`), 301);
   }
   let res = NextResponse.next({ request: req });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
