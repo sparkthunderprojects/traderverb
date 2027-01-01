@@ -1,0 +1,15 @@
+{
+  "name": "traderverb",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "traderverb.com", "custom_domain": true },
+    { "pattern": "www.traderverb.com", "custom_domain": true },
+    { "pattern": "traderverb.co.uk", "custom_domain": true },
+    { "pattern": "www.traderverb.co.uk", "custom_domain": true }
+  ]
+}
