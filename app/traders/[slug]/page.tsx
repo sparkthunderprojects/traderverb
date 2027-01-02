@@ -6,6 +6,7 @@ import { Badges, Rating } from "@/components/Cards";
 import { Area, Field, TradeField } from "@/components/Field";
 import { ActionForm } from "@/components/Forms";
 import { Photos } from "@/components/Photos";
+import { ViewBeacon } from "@/components/ViewBeacon";
 import { LeadFields } from "@/components/LeadFields";
 import { sendLead, submitReview } from "@/lib/actions";
 import { albumsOf } from "@/lib/photos";
@@ -50,7 +51,6 @@ export default async function Page({ params }: P) {
     sb.from("trader_services").select("*").eq("trader_id", t.id).order("created_at").then((r) => (r.data ?? []) as Service[]),
     sb.rpc("trader_qualifications", { p_trader: t.id }).then((r) => (r.data ?? []) as { label: string }[]),
     sb.from("trader_busy").select("day").eq("trader_id", t.id).gte("day", days[0]).lte("day", days[13]).then((r) => new Set((r.data ?? []).map((x) => x.day))),
-    sb.rpc("bump_view", { p_trader: t.id }),
   ]);
   const ld = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", name: t.business_name,
@@ -59,6 +59,7 @@ export default async function Page({ params }: P) {
   };
   return (
     <div className="wrap grid gap-8 py-8 lg:grid-cols-[1.5fr_1fr]">
+      <ViewBeacon id={t.id} />
       {gallery.some((g) => g.cover) && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={gallery.find((g) => g.cover)!.url} alt={`Cover image for ${t.business_name}`} className="col-span-full aspect-[3/1] w-full rounded-2xl object-cover" />
