@@ -3,6 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { TRADERS_HOST, TRADERS_HOST_LIVE } from "@/lib/site";
 
 const PRIMARY = "traderverb.co.uk";
+// /search is different on every request, so it can never be cached and each hit reads the database (and counts an "appearance" for every trader shown).
+// Crawlers and scripts that name themselves are turned away there; it is already excluded in robots.txt. Real visitors are unaffected.
+const BOT_UA = /bot|crawl|spider|slurp|scrape|fetch|scan|python|curl|wget|httpclient|axios|okhttp|go-http|java\/|libwww|node-|headless|phantom|semrush|ahrefs|mj12|dotbot|petalbot|bytespider|gptbot|claudebot|ccbot|amazonbot|dataforseo|barkrowler/i;
 const ALIASES = ["www.traderverb.co.uk", "traderverb.com", "www.traderverb.com"];
 
 export async function middleware(req: NextRequest) {
@@ -15,6 +18,9 @@ export async function middleware(req: NextRequest) {
   // The main site sends the trader area to the traders address (only once that address is live).
   if (TRADERS_HOST_LIVE && (host === PRIMARY || host === `www.${PRIMARY}`) && (path === "/dashboard" || path.startsWith("/dashboard/"))) {
     return NextResponse.redirect(`https://${TRADERS_HOST}${path}${search}`, 307);
+  }
+  if ((path === "/search" || path.startsWith("/search/")) && (!(req.headers.get("user-agent") ?? "") || BOT_UA.test(req.headers.get("user-agent") ?? ""))) {
+    return new NextResponse("Automated requests to search are not allowed.", { status: 429, headers: { "Retry-After": "86400", "Cache-Control": "public, max-age=3600" } });
   }
   const onTraders = host === TRADERS_HOST;
   if (onTraders) {
