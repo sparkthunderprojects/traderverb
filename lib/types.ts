@@ -18,6 +18,6 @@ export type Plan = { id: string; name: string; sort: number; price_pence: number
 export type Service = { id: string; trader_id: string; title: string; description: string; price_pence: number };
 export type Response = { lead_id: string; trader_id: string; status: "accepted" | "declined"; stage: string; visit_at: string | null };
 export type Message = { id: string; sender: "customer" | "trader"; body: string; created_at: string };
-export type Doc = { id: string; trader_id: string; kind: string; label: string; path: string; expires_on: string | null; status: "pending" | "approved" | "rejected" };
+export type Doc = { id: string; trader_id: string; kind: string; label: string; path: string; expires_on: string | null; status: "pending" | "approved" | "rejected"; scheme: string | null; reference: string | null; seen_on: string | null };
 export type Item = { d: string; q: number; p: number };
 export type Quote = { id: string; lead_id: string | null; kind: "quote" | "invoice"; number: number; customer_name: string; items: Item[]; vat_rate: number; notes: string; due_date: string | null; status: string; token: string; created_at: string };

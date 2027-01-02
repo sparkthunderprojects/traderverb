@@ -18,6 +18,8 @@ async function me() {
   return { sb, id: id as string };
 }
 
+const SCHEMES = ["pli", "gas_safe", "niceic", "napit", "other"];
+
 export async function uploadDoc(_: FormState, f: FormData): Promise<FormState> {
   const { sb, id } = await me();
   const file = f.get("file");
@@ -26,7 +28,7 @@ export async function uploadDoc(_: FormState, f: FormData): Promise<FormState> {
   const path = `${id}/${crypto.randomUUID()}.${EXT[file.type]}`;
   const up = await sb.storage.from(DOCS).upload(path, file, { contentType: file.type });
   if (up.error) return FAIL;
-  const { error } = await sb.from("trader_documents").insert({ trader_id: id, kind: field(f, "kind"), label: field(f, "label"), path, expires_on: field(f, "expires_on") || null });
+  const { error } = await sb.from("trader_documents").insert({ trader_id: id, kind: field(f, "kind"), label: field(f, "label"), path, expires_on: field(f, "expires_on") || null, scheme: SCHEMES.includes(field(f, "scheme")) ? field(f, "scheme") : null, reference: field(f, "reference").trim() || null });
   if (error) { await sb.storage.from(DOCS).remove([path]); return FAIL; }
   revalidatePath("/dashboard/documents");
   return { ok: "Uploaded. We will check it." };

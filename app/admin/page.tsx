@@ -51,6 +51,7 @@ export default async function Page() {
         {docs.map((d) => (
           <form key={d.id} action={reviewDoc} className="card space-y-2 text-sm">
             <p className="font-semibold">{d.trader}: {d.label} ({d.kind}){d.expires_on && `, expires ${d.expires_on}`}</p>
+            {(d.scheme || d.reference) && <p className="text-slate-600">Scheme: {d.scheme ?? "none given"}. Number: {d.reference ?? "none given"}. Check the number on the scheme's own register before you approve; agents are told the certificate was seen, not that the scheme verified it.</p>}
             {d.url && <a href={d.url} target="_blank" rel="noopener" className="underline">Open file</a>}
             <input type="hidden" name="id" value={d.id} />
             <div className="flex gap-2">
